@@ -13,7 +13,7 @@ MilliHygro 是研究型材料设计工具，不是营销页。界面视觉应服
 
 1. **让设计对象成为视觉中心**：3D 形变和 Front/Back Print 的面积必须明显大于控制区。
 2. **让制造参数可追溯**：颜色、CMYK、曲率、纤维方向、尺寸与导出动作应具有稳定层级。
-3. **让非专业用户能顺序操作**：右栏严格维持 01→04 的任务流程。
+3. **让非专业用户能顺序操作**：右栏严格维持 01→05 的任务流程。
 4. **让论文截图稳定一致**：字号、间距、边框、选中态、控制密度尽量使用固定 token，减少“每个组件自己长一套”的问题。
 
 视觉关键词：
@@ -371,7 +371,7 @@ Scrollbar 应保持低对比度，不成为视觉焦点。
 
 ## 10. Section 规范
 
-每个 `01 / 02 / 03 / 04`：
+每个 `01 / 02 / 03 / 04 / 05`：
 
 ```text
 margin-bottom = 12 px
@@ -1137,3 +1137,58 @@ Do not overlay readout on artwork
 ---
 
 *This specification is derived from the current MilliHygro HTML implementation and is intended to be the source of truth for subsequent UI iterations.*
+
+---
+
+## 33. Design Space：环境湿度模拟
+
+Design Space 是独立于 Material 的 `04` Section，位于 Material 后、Export 前；Export 顺延为 `05`。Humidity 控件不再放在 Material 内，Fiber Direction 等材料参数仍属于 Material。
+
+### 33.1 环境选项
+
+使用紧凑的两列卡片选择器，按用途分组：
+
+- Ambient Conditions：Dry indoor、Typical ambient、Rainy air、Fog / dew；
+- Human-related Conditions：Exposed skin、Ear canal、Exhaled breath、Palm at rest、Palm under stress、Sweating forearm、Close range、Sweating posterior neck、Sweating forehead。
+
+参考图提供的区间：
+
+| Group | Environment | Reference RH |
+|---|---|---:|
+| Ambient | Dry indoor | 20–35% |
+| Ambient | Typical ambient | 30–60% |
+| Ambient | Rainy air | 75–100% |
+| Ambient | Fog / dew | 95–100% |
+| Human-related | Exposed skin | 35–50% |
+| Human-related | Ear canal | 40–70% |
+| Human-related | Exhaled breath | 42–91% |
+| Human-related | Palm · at rest | 55–70% |
+| Human-related | Palm · under stress | 75–95% |
+| Human-related | Sweating forearm | 60–85% |
+| Human-related | Close range | 75–95% |
+| Human-related | Sweating posterior neck | 70–95% |
+| Human-related | Sweating forehead | 80–100% |
+
+每张卡显示环境名称、参考 RH 起止值和一条小型区间条。卡片沿用当前 `.card` 边框、Control Surface、Selected Accent 样式、4 px 圆角、无位移悬停与明确的 focus-visible 状态；间距复用 4 px 基础 token。所有选项使用原生 button，并通过 `aria-pressed` 表达选择状态。
+
+参考区间以用户提供的环境图为输入数据，不表示独立测量或验证结果。
+
+### 33.2 交互与动画
+
+- 点击环境卡后，当前湿度立即切到该区间的模拟起点；
+- 随后在 2 秒内逐帧线性推进到模拟终点；
+- 点击另一张卡时取消当前动画，立即从新选项的模拟起点开始；
+- 到达终点后保持该湿度，直到用户选择其他环境；
+- 当前 RH、场景状态和 3D 形变随每帧同步更新；
+- 页面初始不自动播放，默认显示 Typical ambient，RH 保持初始 35%。
+
+### 33.3 模型范围与边界
+
+当前材料响应模型的适用范围为 35%–95% RH。卡片继续显示用户参考图中的原始环境区间，但模拟起点和终点分别限制在 35%–95% 内：
+
+```text
+simulationStart = clamp(referenceMin, 35, 95)
+simulationEnd   = clamp(referenceMax, 35, 95)
+```
+
+区间完全位于模型范围之外时，形变停留在最近的有效边界；不得按 35% 以下或 95% 以上外推响应。Design Space 显示简洁的模型范围说明，避免用户把参考区间误认为已建模范围。

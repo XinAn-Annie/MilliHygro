@@ -285,6 +285,7 @@
       .outline-grid,.pattern-list{grid-template-columns:repeat(4,minmax(0,1fr))}
     }
     .outline-upload-card{cursor:pointer}.outline-upload-card:focus-visible{outline:2px solid #6379b7;outline-offset:2px}.section[hidden],.material-standard[hidden]{display:none!important}.pattern-disabled .pattern-list{opacity:.42;pointer-events:none}.pattern-disabled .title h2{color:#8c929c}
+    .humidity-groups{display:grid;gap:var(--space-3)}.humidity-group{min-width:0}.humidity-group-title{margin:0 0 var(--space-2);color:#545a63;font-size:12px;font-weight:700;line-height:1.3}.humidity-preset .humidity-icon>*{fill:none;stroke:#25282d;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.humidity-preset-name{display:block;max-width:100%;text-align:center;line-height:1.15;overflow-wrap:anywhere}.humidity-preset.selected .humidity-preset-name{color:#354f91}.humidity-simulation{margin-top:var(--space-3);padding:var(--space-3);border:1px solid #c8ced9;background:#fafbfc}.humidity-simulation-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-2)}.humidity-simulation-head span{min-width:0;overflow:hidden;color:#545a63;font-size:12px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}.humidity-simulation-head strong{flex:none;color:#202226;font-size:13.5px;font-weight:700}.humidity-progress{height:4px;margin-top:var(--space-2);overflow:hidden;background:#e2e5eb}.humidity-progress>i{display:block;width:0;height:100%;background:#6379b7}.humidity-simulation-status{display:block;margin-top:var(--space-2);color:#747980;font-size:10.5px;line-height:1.35}
     #materialStandard [hidden]{display:none!important}
     #colorEditor:has([data-bitmap-face]){display:block}
   </style>
@@ -294,7 +295,7 @@
        APPLICATION SHELL
        The page uses a two-column desktop layout:
        - left: interactive 3D workspace + front/back print previews
-       - right: four-step design/manufacturing control panel
+       - right: five-step design/manufacturing control panel
        ====================================================================== -->
   <main class="app">
     <section class="layout">
@@ -326,8 +327,8 @@
         </section>
       </section>
       <!-- RIGHT CONTROL PANEL
-           Step 01: outline; Step 02: pattern; Step 03: region/color/material
-           controls; Step 04: manufacturing export. -->
+           Step 01: outline; Step 02: pattern; Step 03: material;
+           Step 04: design-space humidity simulation; Step 05: export. -->
       <aside class="controls">
         <header class="side-brand"><div><strong>MilliHygro</strong><span>Curvature → Print</span></div><small>04</small></header>
         <div class="scroll">
@@ -335,8 +336,9 @@
           <input id="svgUpload" type="file" accept=".svg,image/svg+xml" aria-label="Upload layered SVG" hidden><input id="linkedPngFiles" type="file" accept=".png,image/png" multiple aria-label="Select linked PNG files" hidden>
           <section class="section" id="patternSection"><div class="title"><span>02</span><div><h2>Pattern</h2></div></div><div class="pattern-list" id="patterns"></div><div class="pattern-skip" id="patternSkip" hidden><strong>None</strong></div></section>
           <div id="layers" hidden></div>
-          <section class="section" id="materialSection"><div class="title"><span>03</span><div><h2>Material</h2></div></div><div class="material-standard" id="materialStandard"><label class="field-label">Region</label><select class="select" id="region"></select><div class="tabs mode-tabs"><button data-mode="solid">Solid</button><button data-mode="gradient">Gradient</button><button data-mode="concentration">Density</button></div><div class="color-editor" id="colorEditor"></div><div id="gradientRange"></div><div class="calculated-curvature"><div><span>|κ| range</span><strong id="maxCurvatureText">0.000 mm⁻¹</strong></div></div><div id="actualCurvatureControl"></div><div id="bendDirectionControl"></div><div id="fitOutput"></div></div><div id="fiberDirectionControl"></div><div id="humidityControl"></div><div class="axis-hint" id="caseHint">Constrained surface · 0 ≤ |ΔC| ≤ Csum</div></section>
-          <section class="section"><div class="title"><span>04</span><div><h2>Export</h2></div></div><div class="exports"><button data-export="print"><b>↓</b><span><strong>Print</strong><small>A4 · front/back</small></span></button><button data-export="cut"><b>⌁</b><span><strong>Cut path</strong><small>DXF · mm</small></span></button></div></section>
+          <section class="section" id="materialSection"><div class="title"><span>03</span><div><h2>Material</h2></div></div><div class="material-standard" id="materialStandard"><label class="field-label">Region</label><select class="select" id="region"></select><div class="tabs mode-tabs"><button data-mode="solid">Solid</button><button data-mode="gradient">Gradient</button><button data-mode="concentration">Density</button></div><div class="color-editor" id="colorEditor"></div><div id="gradientRange"></div><div class="calculated-curvature"><div><span>|κ| range</span><strong id="maxCurvatureText">0.000 mm⁻¹</strong></div></div><div id="actualCurvatureControl"></div><div id="bendDirectionControl"></div><div id="fitOutput"></div></div><div id="fiberDirectionControl"></div><div class="axis-hint" id="caseHint">Constrained surface · 0 ≤ |ΔC| ≤ Csum</div></section>
+          <section class="section" id="designSpaceSection"><div class="title"><span>04</span><div><h2>Design Space</h2></div></div><div id="humidityPresets"></div><div class="humidity-simulation" aria-live="off"><div class="humidity-simulation-head"><span id="humidityEnvironmentName">Typical ambient</span><strong id="humidityText">35% RH</strong></div><div class="humidity-progress" aria-hidden="true"><i id="humidityProgressBar"></i></div><small class="humidity-simulation-status" id="humiditySimulationStatus" aria-live="polite">Select an environment to start a 2 s simulation.</small></div></section>
+          <section class="section"><div class="title"><span>05</span><div><h2>Export</h2></div></div><div class="exports"><button data-export="print"><b>↓</b><span><strong>Print</strong><small>A4 · front/back</small></span></button><button data-export="cut"><b>⌁</b><span><strong>Cut path</strong><small>DXF · mm</small></span></button></div></section>
         </div>
       </aside>
     </section>
@@ -480,10 +482,24 @@
     /* Factory for one editable material/color region. The fitted response surface
        predicts only |κ|; bendDirection separately selects the high-toner face. */
     const style=(a='#ffffff',b='#ffffff')=>({mode:'solid',colorA:a,colorB:b,angle:0,actualCurvature:0,bendDirection:'front',targetCMYK:null});
+    const humidityPresets=Object.freeze([
+      {id:'dryIndoor',name:'Dry indoor',min:20,max:35,group:'ambient'},
+      {id:'typicalAmbient',name:'Typical ambient',min:30,max:60,group:'ambient'},
+      {id:'rainyAir',name:'Rainy air',min:80,max:100,group:'ambient'},
+      {id:'fogDew',name:'Fog / dew',min:95,max:100,group:'ambient'},
+      {id:'exposedSkin',name:'Exposed skin',min:35,max:50,group:'human'},
+      {id:'earCanal',name:'Ear canal',min:40,max:70,group:'human'},
+      {id:'exhaledBreath',name:'Exhaled breath',min:42,max:91,group:'human'},
+      {id:'palmRest',name:'Palm · at rest',min:55,max:70,group:'human'},
+      {id:'palmStress',name:'Palm · under stress',min:75,max:100,group:'human'},
+      {id:'sweatingForearm',name:'Sweating forearm',min:60,max:85,group:'human'},
+      {id:'sweatingNeck',name:'Sweating posterior neck',min:70,max:95,group:'human'},
+      {id:'sweatingForehead',name:'Sweating forehead',min:80,max:100,group:'human'}
+    ]);
     /* Single source of truth for current user selections and simulation inputs.
        Defaults: 10 × 10 mm Diamond, Nested Frames, Front, 3D, fiber 90°,
        RH 35% flat state. */
-    const state={source:'library',imported:null,pngFront:100,pngBack:0,outline:'diamond',outlineScale:1,pattern:'nestedFrames',layeredSvgSelected:false,base:style('#FFF100'),coating:style('#00A0E9'),nestedMiddle:style('#E60012'),nestedInner:style('#F29300'),nestedCore:style('#FFF100'),region:'base',surface:'front',viewMode:'3d',fiberDirection:90,humidity:35};
+    const state={source:'library',imported:null,pngFront:100,pngBack:0,outline:'diamond',outlineScale:1,pattern:'nestedFrames',layeredSvgSelected:false,base:style('#FFF100'),coating:style('#00A0E9'),nestedMiddle:style('#E60012'),nestedInner:style('#F29300'),nestedCore:style('#FFF100'),region:'base',surface:'front',viewMode:'3d',fiberDirection:90,humidity:35,humidityPreset:'typicalAmbient',humidityAnimation:null,humiditySimulationProgress:0,humiditySimulationStatus:'ready'};
     state.base.actualCurvature=.6;
     state.coating.actualCurvature=.6;state.coating.bendDirection='back';
     state.nestedMiddle.actualCurvature=.75;state.nestedMiddle.bendDirection='back';
@@ -495,7 +511,7 @@
       state.nestedMiddle=style('#E60012');state.nestedMiddle.actualCurvature=.75;state.nestedMiddle.bendDirection='back';
       state.nestedInner=style('#F29300');state.nestedInner.actualCurvature=.675;
       state.nestedCore=style('#FFF100');state.nestedCore.actualCurvature=.6;state.nestedCore.bendDirection='back';
-      state.region='base';state.fiberDirection=90;state.humidity=35;state.pngFront=100;state.pngBack=0;
+      stopHumidityAnimation();state.region='base';state.fiberDirection=90;state.humidity=35;state.humidityPreset='typicalAmbient';state.humiditySimulationProgress=0;state.humiditySimulationStatus='ready';state.pngFront=100;state.pngBack=0;
     }
     /* Pattern P01/P02 geometric constants in millimeters.
        P01 = fish-scale cut/coating layout; P02 = rectangular crease x positions. */
@@ -848,7 +864,7 @@
         state.imported.surfaceMask=outlineMask;state.imported.components=[];state.imported.componentsReady=false;
         state.imported.regionNames=state.imported.regions.map(region=>region.name);
         state.imported.summary='SVG loaded: '+file.name+' · Outline base + '+patternGroups.length+' Part'+(patternGroups.length===1?'':'s')+' · '+cutPaths.length+' unique cut path'+(cutPaths.length===1?'':'s');
-        state.source='svg';state.region='base';state.humidity=35;state.layeredSvgSelected=true;geometryKey='';
+        stopHumidityAnimation();state.source='svg';state.region='base';state.humidity=35;state.humidityPreset='typicalAmbient';state.humiditySimulationProgress=0;state.humiditySimulationStatus='ready';state.layeredSvgSelected=true;geometryKey='';
         defer3DRefresh=true;renderUI();setCamera();$('#outlineSizeControl').scrollIntoView({behavior:'smooth',block:'nearest'});
         const resume3D=()=>{defer3DRefresh=false;geometryKey='';refreshTexture()};
         if(window.requestIdleCallback)requestIdleCallback(resume3D,{timeout:1200});else setTimeout(resume3D,120);
@@ -1125,10 +1141,31 @@
     function creaseRegionCurvature(activationFactor=1){
       return curvatureFromFixedCMYK(CREASE_FIXED_CMYK,state.base,activationFactor);
     }
-    function humidityActivation(){return Math.max(0,Math.min(1,(state.humidity-35)/(95-35)))}
+    const HUMIDITY_MODEL_MIN=35,HUMIDITY_MODEL_MAX=95,HUMIDITY_TRANSITION_MS=2000;
+    let humidityAnimationFrame=0;
+    function stopHumidityAnimation(){if(humidityAnimationFrame)cancelAnimationFrame(humidityAnimationFrame);humidityAnimationFrame=0;state.humidityAnimation=null}
+    function selectHumidityPreset(id){
+      const preset=humidityPresets.find(item=>item.id===id);if(!preset)return;
+      stopHumidityAnimation();state.humidityPreset=id;state.humiditySimulationProgress=0;
+      $$('[data-humidity-preset]').forEach(button=>{const selected=button.dataset.humidityPreset===id;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected))});
+      const start=Math.max(HUMIDITY_MODEL_MIN,Math.min(HUMIDITY_MODEL_MAX,preset.min)),end=Math.max(HUMIDITY_MODEL_MIN,Math.min(HUMIDITY_MODEL_MAX,preset.max));
+      state.humidity=start;deformationKey='';
+      if(end<=start){state.humidity=end;state.humiditySimulationProgress=1;state.humiditySimulationStatus='clamped';updateSceneMeta();return}
+      const animation={presetId:id,start,end,startTime:performance.now()};state.humidityAnimation=animation;state.humiditySimulationStatus='running';updateSceneMeta();
+      const advance=now=>{if(state.humidityAnimation!==animation)return;const progress=Math.max(0,Math.min(1,(now-animation.startTime)/HUMIDITY_TRANSITION_MS));state.humidity=start+(end-start)*progress;state.humiditySimulationProgress=progress;deformationKey='';if(progress>=1){state.humidity=end;state.humidityAnimation=null;humidityAnimationFrame=0;state.humiditySimulationStatus='complete'}updateSceneMeta();if(progress<1)humidityAnimationFrame=requestAnimationFrame(advance)};
+      humidityAnimationFrame=requestAnimationFrame(advance);
+    }
+    function humidityActivation(){return Math.max(0,Math.min(1,(state.humidity-HUMIDITY_MODEL_MIN)/(HUMIDITY_MODEL_MAX-HUMIDITY_MODEL_MIN)))}
     /* Synchronize RH, fiber direction, current curvature, and selected size text
        shown over the 3D viewport. */
-    function updateSceneMeta(){const rh=$('#rhStatus'),fiber=$('#fiberStatus'),cv=$('#curvatureStatus'),sz=$('#sizeStatus'),o=selectedOutline(),material=materialMetrics(activeStyle()),activation=humidityActivation(),effectiveCurvature=material.curvatureMagnitude*activation,phase=state.humidity<=35?' · Flat':state.humidity>=95?' · Active':' · '+Math.round(activation*100)+'%',selected=state.source!=='library'?{name:state.source==='svg'?'SVG':'PNG'}:(state.pattern==='none'?NO_PATTERN:patterns.find(item=>item.id===state.pattern));if(rh)rh.textContent=Math.round(state.humidity)+'% RH'+phase;if(fiber)fiber.textContent=state.fiberDirection+'° fiber';if(cv)cv.textContent='|κ| '+effectiveCurvature.toFixed(3)+' mm⁻¹';if(sz&&o)sz.textContent=(selected?.name||'Outline')+' · '+sizeLabel(o)}
+    function updateSceneMeta(){
+      const rh=$('#rhStatus'),fiber=$('#fiberStatus'),cv=$('#curvatureStatus'),sz=$('#sizeStatus'),o=selectedOutline(),material=materialMetrics(activeStyle()),activation=humidityActivation(),effectiveCurvature=material.curvatureMagnitude*activation,phase=state.humidity<=HUMIDITY_MODEL_MIN?' · Flat':state.humidity>=HUMIDITY_MODEL_MAX?' · Active':' · '+Math.round(activation*100)+'%',selected=state.source!=='library'?{name:state.source==='svg'?'SVG':'PNG'}:(state.pattern==='none'?NO_PATTERN:patterns.find(item=>item.id===state.pattern)),preset=humidityPresets.find(item=>item.id===state.humidityPreset);
+      if(rh)rh.textContent=Math.round(state.humidity)+'% RH'+phase;if(fiber)fiber.textContent=state.fiberDirection+'° fiber';if(cv)cv.textContent='|κ| '+effectiveCurvature.toFixed(3)+' mm⁻¹';if(sz&&o)sz.textContent=(selected?.name||'Outline')+' · '+sizeLabel(o);
+      const environmentName=$('#humidityEnvironmentName');if(environmentName&&preset)environmentName.textContent=preset.name;
+      const humidityText=$('#humidityText');if(humidityText)humidityText.textContent=Math.round(state.humidity)+'% RH';
+      const progressBar=$('#humidityProgressBar');if(progressBar)progressBar.style.width=(Math.max(0,Math.min(1,state.humiditySimulationProgress))*100)+'%';
+      const simulationStatus=$('#humiditySimulationStatus'),simulationMessage=state.humiditySimulationStatus==='running'?'Simulating · 2 s':state.humiditySimulationStatus==='complete'?'Simulation complete':state.humiditySimulationStatus==='clamped'?'No change within the characterized range.':'Select an environment to start a 2 s simulation.';if(simulationStatus&&simulationStatus.textContent!==simulationMessage)simulationStatus.textContent=simulationMessage;
+    }
     function scaledPrintCMYK(value,inkPercent){const source=normalizeCMYK(value),factor=Math.max(0,Math.min(100,inkPercent))/100;return {c:source.c*factor,m:source.m*factor,y:source.y*factor,k:source.k*factor}}
     function formatPrintChannel(value){const rounded=Math.round(value*10)/10;return Number.isInteger(rounded)?String(rounded):rounded.toFixed(1)}
     function printCMYKTotal(value){return value.c+value.m+value.y+value.k}
@@ -1168,6 +1205,23 @@
        Regenerates all data-driven controls from state, then calls bindDynamic()
        so newly created buttons/inputs receive event handlers.
        ====================================================================== */
+    function humidityIcon(id){
+      const icons={
+        dryIndoor:'<path d="M8 20 27 6l19 14v19H8Z"/><path d="M22 39V26h10v13M14 23h5"/>',
+        typicalAmbient:'<path d="M10 20 27 8l17 12v18H10Z"/><path d="M22 38V26h10v12M37 8V3M43 12l4-3M33 12l-4-3"/>',
+        rainyAir:'<path d="M13 25h28a9 9 0 0 0 0-18 12 12 0 0 0-22 3 8 8 0 0 0-6 15Z"/><path d="m20 30-3 7m13-7-3 7m13-7-3 7"/>',
+        fogDew:'<path d="M13 24h28a9 9 0 0 0 0-18 12 12 0 0 0-22 3 8 8 0 0 0-6 15Z"/><path d="M13 31h28M18 37h18"/>',
+        exposedSkin:'<path d="M17 38c-2-5-5-9-5-15v-7a2 2 0 0 1 4 0v7-13a2 2 0 0 1 4 0v12-14a2 2 0 0 1 4 0v14-12a2 2 0 0 1 4 0v14l2-5a2 2 0 0 1 4 1l-2 11c-1 5-4 8-9 8h-2c-2 0-3-1-4-1Z"/>',
+        earCanal:'<path d="M35 35c-2 4-5 6-9 5-3-1-4-4-4-7 0-4 3-5 3-9 0-3-2-4-4-3-2 1-2 4-2 6"/><path d="M19 27c-3-2-5-5-5-9a13 13 0 0 1 26 0c0 7-4 10-7 14-2 2-2 5-4 7"/><path d="M23 16a5 5 0 0 1 10 0c0 4-4 5-5 8"/>',
+        exhaledBreath:'<path d="M19 38c2-3 2-6 1-9-5-3-8-8-8-14a15 15 0 0 1 30 0c0 7-4 12-10 15v8Z"/><path d="M42 20h8m-7 5h6m-8 5h7"/>',
+        palmRest:'<path d="M17 39c-2-5-5-9-5-15v-7a2 2 0 0 1 4 0v7-13a2 2 0 0 1 4 0v12-14a2 2 0 0 1 4 0v14-12a2 2 0 0 1 4 0v14l2-5a2 2 0 0 1 4 1l-2 11c-1 5-4 8-9 8h-2c-2 0-3-1-4-1Z"/>',
+        palmStress:'<path d="M17 39c-2-5-5-9-5-15v-7a2 2 0 0 1 4 0v7-13a2 2 0 0 1 4 0v12-14a2 2 0 0 1 4 0v14-12a2 2 0 0 1 4 0v14l2-5a2 2 0 0 1 4 1l-2 11c-1 5-4 8-9 8h-2c-2 0-3-1-4-1Z"/><path d="m9 9 3 3m30-3-3 3M27 2v4"/>',
+        sweatingForearm:'<path d="M15 9c-2 8-1 19 1 29h22c2-10 3-21 1-29Z"/><path d="M21 12v19m12-19v19"/><path d="M27 15c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8Z"/>',
+        sweatingNeck:'<path d="M18 38c2-4 3-8 2-12-5-3-7-8-7-14a14 14 0 0 1 28 0c0 7-3 12-8 15v11Z"/><path d="M34 31c3 3 5 7 5 11m-10-1c-2-3-2-6 0-9"/><path d="M31 19c0 2-2 4-2 6a2 2 0 0 0 4 0c0-2-2-4-2-6Z"/>',
+        sweatingForehead:'<path d="M14 23a13 13 0 0 1 26 0c0 10-5 17-13 17s-13-7-13-17Z"/><path d="M19 20h5m6 0h5m-13 9c3 2 7 2 10 0"/><path d="M27 4c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8Z"/>'
+      };
+      return `<svg class="outline-thumb humidity-icon" viewBox="0 0 54 44" aria-hidden="true"><g>${icons[id]||icons.typicalAmbient}</g></svg>`;
+    }
     function renderUI(){
       const importedSvg=state.source==='svg'&&state.imported;
       $('#outlineSection').hidden=false;
@@ -1191,6 +1245,8 @@
       const skipPattern=!importedSvg&&state.outline==='eyelashSvg',patternOptions=[NO_PATTERN,...patterns];$('#patterns').hidden=skipPattern;$('#patternSkip').hidden=!skipPattern;$('#patterns').innerHTML=skipPattern?'':patternOptions.map(x=>`<button class="card pattern-card ${x.id===state.pattern?'selected':''}" data-pattern="${x.id}" title="${x.family||x.name}" ${importedSvg?'disabled':''}>${mark(x.id)}<span><strong>${x.name}</strong></span><i></i></button>`).join('');
       const cutCount=state.pattern==='semiEllipse'?18:state.pattern==='nestedFrames'?6:isLibraryPattern()?libraryCutPaths().length:0,creaseCount=state.pattern==='rectangleCrease'?6:0,maskCount=state.pattern==='semiEllipse'?18:isLibraryPattern()?1:0;
       $('#layers').innerHTML=`<div class="layer">${mark('semiEllipse')}<div class="layer-name"><strong>SelectedPatternCutCurves</strong><small>PatternCutFilter → CutCurves</small></div><span class="semantic-count">${cutCount}</span></div><div class="layer">${mark('rectangleCrease')}<div class="layer-name"><strong>MappedCreasePattern</strong><small>CreaseFilter → Trim with Region</small></div><span class="semantic-count">${creaseCount}</span></div><div class="layer">${mark('semiEllipse')}<div class="layer-name"><strong>SelectedPatternCoatingMasks A</strong><small>18 unique masks; 108 duplicate records in the GHX</small></div><span class="semantic-count">${maskCount}</span></div>`;
+      const humidityGroups=[{id:'ambient',name:'Ambient Conditions'},{id:'human',name:'Human-related Conditions'}];
+      $('#humidityPresets').innerHTML=`<div class="humidity-groups">${humidityGroups.map(group=>`<section class="humidity-group"><h3 class="humidity-group-title">${group.name}</h3><div class="outline-grid humidity-presets">${humidityPresets.filter(item=>item.group===group.id).map(item=>`<button class="card outline-card humidity-preset ${state.humidityPreset===item.id?'selected':''}" type="button" data-humidity-preset="${item.id}" aria-pressed="${state.humidityPreset===item.id}" aria-label="${item.name}">${humidityIcon(item.id)}<span><strong class="humidity-preset-name">${item.name}</strong></span></button>`).join('')}</div></section>`).join('')}</div>`;
       $('#region').innerHTML=parts.map(part=>`<option value="${part.id}">${part.name}</option>`).join('');$('#region').value=state.region;
       $$('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===st.mode));
       if(st.mode==='gradient'){
@@ -1208,7 +1264,6 @@
       $('#bendDirectionControl').innerHTML=directionHTML(st);
       $('#fitOutput').innerHTML=fitOutputHTML(st);
       $('#fiberDirectionControl').innerHTML=rangeHTML('fiberDirection','Fiber',state.fiberDirection,180,'°',1);
-      $('#humidityControl').innerHTML=`<div class="range"><label><span>Humidity</span><strong id="humidityText">${Math.round(state.humidity)}%</strong></label><input id="humidity" type="range" min="35" max="95" step="1" value="${state.humidity}" aria-label="Relative humidity"></div>`;
       const bitmap=bitmapForStyle(st);
       for(const selector of ['.mode-tabs','#gradientRange','.calculated-curvature','#actualCurvatureControl','#bendDirectionControl','#fitOutput'])$('#materialStandard').querySelector(selector).hidden=!!bitmap;
       if(bitmap)$('#colorEditor').innerHTML=bitmapControlsHTML(bitmap);
@@ -1249,7 +1304,7 @@
       $$('[data-bitmap-face]').forEach(input=>input.oninput=()=>{const region=bitmapForStyle(activeStyle());if(!region)return;const face=input.dataset.bitmapFace,opacity=Math.max(0,Math.min(100,Number(input.value)||0)),otherFace=face==='front'?'back':'front';region[face+'Opacity']=opacity;region[otherFace+'Opacity']=100-opacity;const otherInput=$(`[data-bitmap-face="${otherFace}"]`);if(otherInput)otherInput.value=region[otherFace+'Opacity'];$('#bitmap-'+face+'-value').textContent=opacity+'%';$('#bitmap-'+otherFace+'-value').textContent=region[otherFace+'Opacity']+'%';$('#bitmapMetrics').innerHTML=bitmapReadoutHTML(bitmapMetrics(region));deformationKey='';refreshTexture()});
       const widthInput=$('#importWidthMm');if(widthInput)widthInput.oninput=()=>{if(state.source==='svg'&&state.imported){const bounds=importedWidthBounds(),next=Math.max(bounds.min,Math.min(bounds.max,Number(widthInput.value)||bounds.min));state.imported.widthMm=next;state.imported.heightMm=next*state.imported.aspectRatio;geometryKey='';renderFlatPreviews();updateSceneMeta();const sizeText=$('#importedSizeText');if(sizeText)sizeText.textContent=sizeLabel();const scaleText=$('#importWidthScaleText');if(scaleText)scaleText.textContent=(next/(state.imported.widthBaseMm||next)).toFixed(2)+'×';refreshTexture()}};
       $$('[data-outline]').forEach(b=>b.onclick=()=>{const replacingSvg=state.source==='svg'&&!!state.imported;state.layeredSvgSelected=false;if(replacingSvg){state.source='library';state.imported=null;resetMaterialDefaults()}else state.source='library';state.outline=b.dataset.outline;state.outlineScale=1;state.pattern='none';state.region='base';geometryKey='';deformationKey='';toast(selectedOutline().name);renderUI();setCamera()});
-      $$('[data-pattern]').forEach(b=>b.onclick=()=>{if(state.outline==='eyelashSvg')return;state.layeredSvgSelected=false;state.pattern=b.dataset.pattern;if(state.pattern==='nestedFrames'||state.pattern==='herringboneRibbons'){state.outline='diamond';state.outlineScale=1}if(state.pattern==='rectNestedFrames'){state.outline='square';state.outlineScale=1}state.humidity=35;state.region='base';geometryKey='';const selected=state.pattern==='none'?NO_PATTERN:patterns.find(x=>x.id===state.pattern);toast(selected.name);renderUI();setCamera()});
+      $$('[data-pattern]').forEach(b=>b.onclick=()=>{if(state.outline==='eyelashSvg')return;stopHumidityAnimation();state.humidity=HUMIDITY_MODEL_MIN;state.humidityPreset='typicalAmbient';state.humiditySimulationProgress=0;state.humiditySimulationStatus='ready';state.layeredSvgSelected=false;state.pattern=b.dataset.pattern;if(state.pattern==='nestedFrames'||state.pattern==='herringboneRibbons'){state.outline='diamond';state.outlineScale=1}if(state.pattern==='rectNestedFrames'){state.outline='square';state.outlineScale=1}state.region='base';geometryKey='';const selected=state.pattern==='none'?NO_PATTERN:patterns.find(x=>x.id===state.pattern);toast(selected.name);renderUI();setCamera()});
       const outlineScale=$('#outlineScale');if(outlineScale)outlineScale.oninput=e=>{state.outlineScale=clampedScale(e.target.value);const label=sizeLabel(),sizeText=$('#outlineSizeText'),scaleText=$('#outlineScaleText'),status=$('#sizeStatus');if(sizeText)sizeText.textContent=label;if(scaleText)scaleText.textContent=state.outlineScale.toFixed(2)+'×';if(status)status.textContent='Live · '+label;renderFlatPreviews();updateSceneMeta();if(filmGroup){const builtScale=filmGroup.userData.outlineScale||1;filmGroup.scale.setScalar(scaleValue()/builtScale)}if(controls){controls.minDistance=.7;controls.maxDistance=26*Math.max(1,scaleValue())}clearTimeout(outlineScaleTimer);outlineScaleTimer=setTimeout(()=>{geometryKey='';refreshTexture()},120)};
       $$('[data-mode]').forEach(button=>button.onclick=()=>{
         const mode=button.dataset.mode,current=activeStyle();
@@ -1287,7 +1342,7 @@
         refreshTexture();
       };
       $('#fiberDirection').oninput=e=>{state.fiberDirection=+e.target.value;deformationKey='';$('#fiberDirectionText').textContent=state.fiberDirection+'°';updateSceneMeta()};
-      $('#humidity').oninput=e=>{state.humidity=+e.target.value;deformationKey='';$('#humidityText').textContent=Math.round(state.humidity)+'%';updateSceneMeta()};
+      $$('[data-humidity-preset]').forEach(button=>button.onclick=()=>selectHumidityPreset(button.dataset.humidityPreset));
       const setTargetCurvature=value=>{updateStyle({actualCurvature:Math.max(0,Number(value)||0)});const material=materialMetrics(activeStyle());activeStyle().actualCurvature=material.curvatureMagnitude;deformationKey='';const range=$('#actualCurvature'),number=$('#actualCurvatureNumber');if(range)range.value=material.curvatureMagnitude.toFixed(3);if(number)number.value=material.curvatureMagnitude.toFixed(3);const output=$('#fitOutput');if(output)output.innerHTML=fitOutputHTML(activeStyle());refreshTexture()};
       $('#actualCurvature').oninput=e=>setTargetCurvature(e.target.value);
       $('#actualCurvatureNumber').onchange=e=>setTargetCurvature(e.target.value);
