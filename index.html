@@ -284,8 +284,8 @@
       .workspace{height:820px;grid-template-rows:540px 280px}
       .outline-grid,.pattern-list{grid-template-columns:repeat(4,minmax(0,1fr))}
     }
-    .upload-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.upload-options label{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px;border:1px solid #c8ced9;border-radius:8px;background:#fafbfc;color:#343942;text-align:center;font-size:12px;font-weight:700;cursor:pointer}.upload-options label:hover,.upload-options label:focus-within{border-color:#6379b7;background:#f8faff}.upload-options input{position:absolute;width:1px;height:1px;opacity:0}.upload-status{margin:8px 0 0;color:#545b66;font-size:12px;line-height:1.4}.upload-status[data-error="true"]{color:#a53344}.upload-size{margin-top:8px}.upload-size input{display:block}.upload-size .outline-size-limits{margin-top:6px}.png-controls .range{margin-top:12px}.png-note{margin-top:8px;color:#626a78;font-size:11px;line-height:1.4}.section[hidden],.material-standard[hidden],.png-controls[hidden]{display:none!important}
-    #materialStandard [hidden],#linkedPngLabel[hidden]{display:none!important}
+    .outline-upload-card{cursor:pointer}.outline-upload-card:focus-visible{outline:2px solid #6379b7;outline-offset:2px}.section[hidden],.material-standard[hidden]{display:none!important}.pattern-disabled .pattern-list{opacity:.42;pointer-events:none}.pattern-disabled .title h2{color:#8c929c}
+    #materialStandard [hidden]{display:none!important}
     #colorEditor:has([data-bitmap-face]){display:block}
   </style>
 </head>
@@ -331,11 +331,11 @@
       <aside class="controls">
         <header class="side-brand"><div><strong>MilliHygro</strong><span>Curvature → Print</span></div><small>04</small></header>
         <div class="scroll">
-          <section class="section" id="uploadSection"><div class="title"><span>00</span><div><h2>Import</h2></div></div><div class="upload-options"><label>Layered SVG<input id="svgUpload" type="file" accept=".svg,image/svg+xml" aria-label="Upload layered SVG"></label><label>PNG image<input id="pngUpload" type="file" accept=".png,image/png" aria-label="Upload PNG"></label></div><label class="png-note" id="linkedPngLabel" hidden>Linked PNG files <input id="linkedPngFiles" type="file" accept=".png,image/png" multiple></label><p class="upload-status" id="uploadStatus" aria-live="polite">Upload a file, or use the Outline library below.</p><div class="outline-size upload-size" id="uploadSize" hidden><div class="outline-size-head"><span>Size</span><strong id="importedSizeText">10 × 10 mm</strong></div><input id="importWidthMm" type="range" min="1" max="50" step="0.01" value="10" aria-label="Imported artwork width in millimeters"><div class="outline-size-limits"><span>1 mm</span><span><strong id="importWidthScaleText">1.00×</strong></span><span>50 mm</span></div></div><button id="useLibrary" type="button" hidden>Use Outline library</button></section>
           <section class="section" id="outlineSection"><div class="title"><span>01</span><div><h2>Outline</h2></div></div><div class="outline-grid" id="outlines"></div><div id="outlineSizeControl"></div></section>
+          <input id="svgUpload" type="file" accept=".svg,image/svg+xml" aria-label="Upload layered SVG" hidden><input id="linkedPngFiles" type="file" accept=".png,image/png" multiple aria-label="Select linked PNG files" hidden>
           <section class="section" id="patternSection"><div class="title"><span>02</span><div><h2>Pattern</h2></div></div><div class="pattern-list" id="patterns"></div><div class="pattern-skip" id="patternSkip" hidden><strong>None</strong></div></section>
           <div id="layers" hidden></div>
-          <section class="section" id="materialSection"><div class="title"><span>03</span><div><h2>Material</h2></div></div><div class="material-standard" id="materialStandard"><label class="field-label">Region</label><select class="select" id="region"></select><div class="tabs mode-tabs"><button data-mode="solid">Solid</button><button data-mode="gradient">Gradient</button><button data-mode="concentration">Density</button></div><div class="color-editor" id="colorEditor"></div><div id="gradientRange"></div><div class="calculated-curvature"><div><span>|κ| range</span><strong id="maxCurvatureText">0.000 mm⁻¹</strong></div></div><div id="actualCurvatureControl"></div><div id="bendDirectionControl"></div><div id="fitOutput"></div></div><div class="png-controls" id="pngControls" hidden><p class="png-note">Adjust front and back print coverage. Curvature follows their CMYK concentration difference.</p><div class="range"><label><span>Front opacity</span><strong id="pngFrontText">100%</strong></label><input id="pngFront" type="range" min="0" max="100" step="1" value="100"></div><div class="range"><label><span>Back opacity</span><strong id="pngBackText">0%</strong></label><input id="pngBack" type="range" min="0" max="100" step="1" value="0"></div><div class="fit-output" id="pngFitOutput"></div></div><div id="fiberDirectionControl"></div><div id="humidityControl"></div><div class="axis-hint" id="caseHint">Constrained surface · 0 ≤ |ΔC| ≤ Csum</div></section>
+          <section class="section" id="materialSection"><div class="title"><span>03</span><div><h2>Material</h2></div></div><div class="material-standard" id="materialStandard"><label class="field-label">Region</label><select class="select" id="region"></select><div class="tabs mode-tabs"><button data-mode="solid">Solid</button><button data-mode="gradient">Gradient</button><button data-mode="concentration">Density</button></div><div class="color-editor" id="colorEditor"></div><div id="gradientRange"></div><div class="calculated-curvature"><div><span>|κ| range</span><strong id="maxCurvatureText">0.000 mm⁻¹</strong></div></div><div id="actualCurvatureControl"></div><div id="bendDirectionControl"></div><div id="fitOutput"></div></div><div id="fiberDirectionControl"></div><div id="humidityControl"></div><div class="axis-hint" id="caseHint">Constrained surface · 0 ≤ |ΔC| ≤ Csum</div></section>
           <section class="section"><div class="title"><span>04</span><div><h2>Export</h2></div></div><div class="exports"><button data-export="print"><b>↓</b><span><strong>Print</strong><small>A4 · front/back</small></span></button><button data-export="cut"><b>⌁</b><span><strong>Cut path</strong><small>DXF · mm</small></span></button></div></section>
         </div>
       </aside>
@@ -483,12 +483,20 @@
     /* Single source of truth for current user selections and simulation inputs.
        Defaults: 10 × 10 mm Diamond, Nested Frames, Front, 3D, fiber 90°,
        RH 35% flat state. */
-    const state={source:'library',imported:null,pngFront:100,pngBack:0,outline:'diamond',outlineScale:1,pattern:'nestedFrames',base:style('#FFF100'),coating:style('#00A0E9'),nestedMiddle:style('#E60012'),nestedInner:style('#F29300'),nestedCore:style('#FFF100'),region:'base',surface:'front',viewMode:'3d',fiberDirection:90,humidity:35};
+    const state={source:'library',imported:null,pngFront:100,pngBack:0,outline:'diamond',outlineScale:1,pattern:'nestedFrames',layeredSvgSelected:false,base:style('#FFF100'),coating:style('#00A0E9'),nestedMiddle:style('#E60012'),nestedInner:style('#F29300'),nestedCore:style('#FFF100'),region:'base',surface:'front',viewMode:'3d',fiberDirection:90,humidity:35};
     state.base.actualCurvature=.6;
     state.coating.actualCurvature=.6;state.coating.bendDirection='back';
     state.nestedMiddle.actualCurvature=.75;state.nestedMiddle.bendDirection='back';
     state.nestedInner.actualCurvature=.675;
     state.nestedCore.actualCurvature=.6;state.nestedCore.bendDirection='back';
+    function resetMaterialDefaults(){
+      state.base=style('#FFF100');state.base.actualCurvature=.6;
+      state.coating=style('#00A0E9');state.coating.actualCurvature=.6;state.coating.bendDirection='back';
+      state.nestedMiddle=style('#E60012');state.nestedMiddle.actualCurvature=.75;state.nestedMiddle.bendDirection='back';
+      state.nestedInner=style('#F29300');state.nestedInner.actualCurvature=.675;
+      state.nestedCore=style('#FFF100');state.nestedCore.actualCurvature=.6;state.nestedCore.bendDirection='back';
+      state.region='base';state.fiberDirection=90;state.humidity=35;state.pngFront=100;state.pngBack=0;
+    }
     /* Pattern P01/P02 geometric constants in millimeters.
        P01 = fish-scale cut/coating layout; P02 = rectangular crease x positions. */
     const P01_XS=[-4.25,-2.75,-1.25,.25,1.75,3.25],P01_YS=[-1.7,-.5,.7],P02_XS=[-4.25,-2.75458,-1.25916,.23626,1.73168,3.2271];
@@ -545,20 +553,27 @@
     const selectedOutline=()=>outlines.find(x=>x.id===state.outline)||outlines[0];
     const scaleValue=()=>Math.max(.001,Number(state.outlineScale)||1);
     function scaleBounds(outline=selectedOutline()){return {min:1/Math.min(outline.width,outline.height),max:50/Math.max(outline.width,outline.height)}}
+    function importedWidthBounds(source=state.imported){const ratio=Number(source?.aspectRatio)||1,majorAxis=Math.max(1,ratio);return {min:1/majorAxis,max:50/majorAxis}}
     function clampedScale(value,outline=selectedOutline()){const bounds=scaleBounds(outline);return Math.max(bounds.min,Math.min(bounds.max,Number(value)||1))}
     function formatMm(value){const rounded=Math.round(value*100)/100;return Number.isInteger(rounded)?String(rounded):rounded.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')}
     function sizeLabel(outline=selectedOutline(),scale=scaleValue()){if(state.source!=='library'&&state.imported)return `${formatMm(state.imported.widthMm)} × ${formatMm(state.imported.heightMm)} mm`;const width=outline.width*scale,height=outline.height*scale;return outline.id==='circle'?`Ø ${formatMm(width)} mm`:`${formatMm(width)} × ${formatMm(height)} mm`}
     function designSpanMm(){return state.source!=='library'&&state.imported?1.4*Math.max(state.imported.widthMm,state.imported.heightMm):14*scaleValue()}
     const IMPORT_PIXELS=900,SVG_NS='http://www.w3.org/2000/svg';
+    /* Imported CUT strokes are rasterized before they reach the 3D texture.
+       Keep a small physical minimum so sub-pixel source strokes cannot leave
+       anti-aliased bridges at the cut endpoints. */
+    const IMPORT_CUT_MIN_PX=.9,IMPORT_MECHANICAL_CUT_MIN_PX=3.5;
     const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    function importCanvas(){const canvas=document.createElement('canvas');canvas.width=canvas.height=IMPORT_PIXELS;return canvas}
+      function importCanvas(){const canvas=document.createElement('canvas');canvas.width=canvas.height=IMPORT_PIXELS;return canvas}
+      function binarizeCutMask(canvas,threshold=96){const ctx=canvas.getContext('2d'),image=ctx.getImageData(0,0,canvas.width,canvas.height),data=image.data;for(let i=3;i<data.length;i+=4){const on=data[i]>=threshold?255:0;data[i]=on;data[i-3]=data[i-2]=data[i-1]=on}ctx.putImageData(image,0,0);return canvas}
+      function dilateCutMask(canvas,radius=1){if(radius<=0)return canvas;const ctx=canvas.getContext('2d'),size=canvas.width,image=ctx.getImageData(0,0,size,size),src=image.data,alpha=new Uint8Array(size*size);for(let i=0,p=3;i<alpha.length;i++,p+=4)alpha[i]=src[p];const expanded=new Uint8Array(alpha.length);for(let y=0;y<size;y++)for(let x=0;x<size;x++){let on=0;for(let dy=-radius;dy<=radius&&!on;dy++){const yy=y+dy;if(yy<0||yy>=size)continue;for(let dx=-radius;dx<=radius;dx++){const xx=x+dx;if(xx>=0&&xx<size&&alpha[yy*size+xx]){on=255;break}}}expanded[y*size+x]=on}for(let i=0,p=0;i<expanded.length;i++,p+=4){const on=expanded[i];src[p]=src[p+1]=src[p+2]=on;src[p+3]=on}ctx.putImageData(image,0,0);return canvas}
     function importedPlacement(size){const source=state.imported,span=designSpanMm();return [(size-source.widthMm/span*size)/2,(size-source.heightMm/span*size)/2,source.widthMm/span*size,source.heightMm/span*size]}
     function sampleImportMask(mask,x,y){if(!mask)return 0;const px=Math.max(0,Math.min(IMPORT_PIXELS-1,Math.floor(x*IMPORT_PIXELS))),py=Math.max(0,Math.min(IMPORT_PIXELS-1,Math.floor(y*IMPORT_PIXELS)));return mask.data[(py*IMPORT_PIXELS+px)*4+3]}
     function importOwnerAt(x,y){if(!state.imported)return -1;const u=x/designSpanMm()+.5,v=.5-y/designSpanMm();if(state.source==='png')return sampleImportMask(state.imported.alphaData,u,v)>32?0:-1;const mechanicalCut=state.imported.mechanicalCutData||state.imported.cutData;if(sampleImportMask(state.imported.outlineData,u,v)<64||sampleImportMask(mechanicalCut,u,v)>80)return -1;for(let i=state.imported.regions.length-1;i>=0;i--)if(sampleImportMask(state.imported.regions[i].maskData,u,v)>64)return i;return -1}
     function pngMetrics(){const source=state.imported,base=source?.meanCMYKSum||0,front=base*state.pngFront/100,back=base*state.pngBack/100,rawSum=front+back,factor=rawSum>400?400/rawSum:1,modelFront=front*factor,modelBack=back*factor,sum=modelFront+modelBack,difference=Math.abs(modelBack-modelFront),magnitude=surfaceKappa(sum,difference);return {front,back,sum,difference,magnitude,actualCurvature:(front>=back?1:-1)*magnitude,limited:factor<1}}
     function drawImported(view,s){const canvas=document.createElement('canvas');canvas.width=canvas.height=s;const ctx=canvas.getContext('2d'),isBack=view==='back'||view==='display-back',isCut=view==='cut',source=state.imported;ctx.fillStyle='#fff';ctx.fillRect(0,0,s,s);ctx.save();if(isBack){ctx.translate(s,0);ctx.scale(-1,1)}const box=importedPlacement(s);if(state.source==='png'){ctx.globalAlpha=isCut?1:(isBack?state.pngBack:state.pngFront)/100;ctx.drawImage(source.image,...box);ctx.globalAlpha=1}else{if(!isCut)for(const region of source.regions)paintImportedRegion(ctx,region,s,view);else{ctx.strokeStyle='#ee365d';ctx.lineWidth=Math.max(1,s*.001);ctx.lineCap='round';ctx.lineJoin='round';for(const line of source.cutPaths){ctx.beginPath();line.forEach(([x,y],i)=>{const px=(x/designSpanMm()+.5)*s,py=(.5-y/designSpanMm())*s;if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py)});ctx.stroke()}}if(isCut){ctx.strokeStyle='#ee365d';ctx.lineWidth=Math.max(1,s*.0012);ctx.lineCap='round';ctx.lineJoin='round';for(const line of source.outlinePaths){ctx.beginPath();line.forEach(([x,y],i)=>{const px=(x/designSpanMm()+.5)*s,py=(.5-y/designSpanMm())*s;if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py)});ctx.closePath();ctx.stroke()}}}ctx.restore();return canvas}
 
-    const linkedPngFiles=new Map();let pendingSvgFile=null;
+    const linkedPngFiles=new Map();let pendingSvgFile=null,awaitingLinkedPngs=false;
     function bitmapForStyle(st){return state.source==='svg'&&state.imported?state.imported.regions.find(region=>region.style===st&&region.bitmap):null}
     function bitmapMetrics(region){
       const base=cmykSum(region.dominant.hex),front=base*region.frontOpacity/100,back=base*region.backOpacity/100,sum=front+back,difference=Math.abs(back-front);
@@ -566,14 +581,13 @@
       const modelSum=Math.min(400,sum),modelDifference=Math.min(modelSum,difference),magnitude=surfaceKappa(modelSum,modelDifference);
       return {front,back,sum,difference,modelSum,magnitude,actualCurvature:(front>=back?1:-1)*magnitude,limited:sum>400};
     }
-    function paintImportedRegion(ctx,region,s,view){
-      if(region.bitmap){ctx.save();ctx.globalAlpha=(view==='back'||view==='display-back'?region.backOpacity:region.frontOpacity)/100;ctx.drawImage(region.bitmap,0,0,s,s);ctx.restore();return}
+    function paintImportedRegion(ctx,region,s,view,applyBitmapOpacity=true){
+      if(region.bitmap){ctx.save();ctx.globalAlpha=applyBitmapOpacity?(view==='back'||view==='display-back'?region.backOpacity:region.frontOpacity)/100:1;ctx.drawImage(region.bitmap,0,0,s,s);ctx.restore();return}
       const layer=document.createElement('canvas');layer.width=layer.height=s;const paint=layer.getContext('2d');paint.fillStyle=fill(paint,region.style,s,view);paint.fillRect(0,0,s,s);paint.globalCompositeOperation='destination-in';paint.drawImage(region.mask,0,0,s,s);ctx.drawImage(layer,0,0);
     }
     function bitmapControlsHTML(region){
       const p=bitmapMetrics(region);
-      return '<p class="png-note">Original PNG colors · dominant color '+region.dominant.hex+' ('+(region.dominant.share*100).toFixed(1)+'% grouped area)</p>'+
-        ['front','back'].map(face=>'<div class="range"><label><span>'+ (face==='front'?'Front':'Back')+' opacity</span><strong id="bitmap-'+face+'-value">'+region[face+'Opacity']+'%</strong></label><input data-bitmap-face="'+face+'" type="range" min="0" max="100" step="1" value="'+region[face+'Opacity']+'"></div>').join('')+
+      return ['front','back'].map(face=>'<div class="range"><label><span>'+ (face==='front'?'Front':'Back')+' opacity</span><strong id="bitmap-'+face+'-value">'+region[face+'Opacity']+'%</strong></label><input data-bitmap-face="'+face+'" type="range" min="0" max="100" step="1" value="'+region[face+'Opacity']+'"></div>').join('')+
         '<div class="fit-output" id="bitmapMetrics">'+bitmapReadoutHTML(p)+'</div>';
     }
     function bitmapReadoutHTML(p){
@@ -584,7 +598,11 @@
     function importedMaterialCanvas(view='display-front',s=1000){
       const canvas=document.createElement('canvas');canvas.width=canvas.height=s;const ctx=canvas.getContext('2d'),source=state.imported,isBack=view==='back'||view==='display-back';
       ctx.fillStyle='#fff';ctx.fillRect(0,0,s,s);ctx.save();if(isBack){ctx.translate(s,0);ctx.scale(-1,1)}
-      for(const region of source.regions)paintImportedRegion(ctx,region,s,view);
+      for(const region of source.regions)paintImportedRegion(ctx,region,s,view,false);
+      /* Remove CUT pixels from the color texture itself. The alphaMap also
+         removes them from the mesh; doing both prevents linear texture
+         sampling from pulling neighboring Part colors into the slit. */
+      ctx.globalCompositeOperation='destination-out';ctx.drawImage(source.cutOverlay,0,0,s,s);ctx.globalCompositeOperation='source-over';
       ctx.restore();return canvas;
     }
     function importedAlpha(s){const canvas=document.createElement('canvas');canvas.width=canvas.height=s;const ctx=canvas.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,s,s);if(state.source==='png'){ctx.drawImage(state.imported.alphaMask,0,0,s,s)}else{ctx.drawImage(state.imported.surfaceMask||state.imported.outlineMask,0,0,s,s);ctx.globalCompositeOperation='destination-out';ctx.drawImage(state.imported.cutOverlay,0,0,s,s);ctx.globalCompositeOperation='source-over'}return canvas}
@@ -623,11 +641,11 @@
        return new Promise((resolve,reject)=>{worker.onmessage=event=>{try{const labels=new Int32Array(event.data.labels),count=event.data.count,thickCut=cut.data,components=Array.from({length:count},()=>({pixelCount:0,regionAreas:new Float64Array(source.regions.length),mask:null})),imageData=components.map(()=>new ImageData(size,size));for(let index=0;index<total;index++){const componentIndex=labels[index],alpha=surface.data[index*4+3];if(componentIndex<0||alpha<=16||thickCut[index*4+3]>16)continue;components[componentIndex].pixelCount++;const out=imageData[componentIndex].data,offset=index*4;out[offset]=out[offset+1]=out[offset+2]=255;out[offset+3]=alpha;for(let regionIndex=source.regions.length-1;regionIndex>=0;regionIndex--)if(source.regions[regionIndex].maskData.data[offset+3]>32)components[componentIndex].regionAreas[regionIndex]++;}for(let index=0;index<components.length;index++){const canvas=importCanvas();canvas.getContext('2d').putImageData(imageData[index],0,0);components[index].mask=canvas;components[index].maskData=imageData[index]}source.components=components.filter(component=>component.regionAreas.some(area=>area>0));worker.terminate();URL.revokeObjectURL(blob);resolve()}catch(error){worker.terminate();URL.revokeObjectURL(blob);reject(error)}};worker.onerror=error=>{worker.terminate();URL.revokeObjectURL(blob);reject(error)};worker.postMessage({size,surface:surfaceCopy.buffer,cut:cutCopy.buffer},[surfaceCopy.buffer,cutCopy.buffer])});
      }
      function importedComponentAlpha(componentIndex,s=1000){const canvas=document.createElement('canvas');canvas.width=canvas.height=s;canvas.getContext('2d').drawImage(state.imported.components[componentIndex].mask,0,0,s,s);return canvas}
-      function importedRegionAlpha(regionIndex,s=1000){const canvas=document.createElement('canvas');canvas.width=canvas.height=s;const ctx=canvas.getContext('2d'),region=state.imported.regions[regionIndex];
+      function importedRegionAlpha(regionIndex,s=1000,view=state.surface){const canvas=document.createElement('canvas');canvas.width=canvas.height=s;const ctx=canvas.getContext('2d'),region=state.imported.regions[regionIndex];
         /* Alpha maps need a transparent outside. Filling with black first
            makes black opaque in Canvas, so every region becomes a full square
            and the SVG layers cover one another in 3D. */
-        ctx.clearRect(0,0,s,s);ctx.drawImage(region.mask,0,0,s,s);ctx.globalCompositeOperation='destination-out';ctx.drawImage(state.imported.cutOverlay,0,0,s,s);
+        ctx.clearRect(0,0,s,s);if(region.bitmap)ctx.globalAlpha=(view==='back'||view==='display-back'?region.backOpacity:region.frontOpacity)/100;ctx.drawImage(region.mask,0,0,s,s);ctx.globalAlpha=1;ctx.globalCompositeOperation='destination-out';ctx.drawImage(state.imported.cutOverlay,0,0,s,s);
         /* The base is a continuous substrate, but coating meshes are rendered
            above it as independent local surfaces. Remove their alpha from the
            base display mesh to avoid z-fighting while retaining the full
@@ -699,12 +717,15 @@
            mask a small, stable minimum width; exported DXF paths keep their
            original centerlines. Keep this narrow because the same mask also
            drives the visible 3D alpha gap. */
-        if(mode==='cut'||mode==='mechanical-cut'){
+         if(mode==='cut'||mode==='mechanical-cut'){
           /* Keep the visible alpha slit source-thin, but use a separate wider
              barrier mask for connectivity and mechanics. */
           /* Display alpha needs a continuous sub-pixel-safe stroke; this does not alter the mechanical barrier. */
-           const width='1.5px';
-          node.setAttribute('style',existing+';fill:none!important;stroke:#fff!important;stroke-opacity:1!important;stroke-width:'+width+'!important;');
+            const sourceWidth=Number.parseFloat(node.getAttribute('stroke-width')||'0')||0;
+            const sourceToRaster=900/Math.max(1,contentBox.width);
+            const minimum=mode==='mechanical-cut'?IMPORT_MECHANICAL_CUT_MIN_PX:IMPORT_CUT_MIN_PX;
+            const width=Math.max(minimum,sourceWidth*sourceToRaster).toFixed(2)+'px';
+           node.setAttribute('style',existing+';fill:none!important;stroke:#fff!important;stroke-opacity:1!important;stroke-width:'+width+'!important;stroke-linecap:round!important;stroke-linejoin:round!important;');
         }
         else node.setAttribute('style',existing+';fill:#fff!important;stroke:none!important;fill-opacity:1!important;');
       }
@@ -787,12 +808,18 @@
           if(record)assigned.forEach(part=>record.parts.add(part));
         }
         const cutPaths=cutRecords.map(record=>record.path),cutMappings=cutRecords.map(record=>({id:record.id,parts:[...record.parts],between:record.between||null})),sharedCutMappings=cutMappings.filter(item=>item.parts.length>1||item.between),hingeCandidates=cutMappings.flatMap(mapping=>mapping.parts.map(part=>({partId:part,cutId:mapping.id,shared:mapping.parts.length>1||!!mapping.between,reference:cutRecords.find(record=>record.id===mapping.id)?.path?.[0]||null})));
-        state.imported={name:file.name,widthMm,heightMm,widthBaseMm:widthMm,aspectRatio:heightMm/widthMm,regions:[],outlinePaths,cutPaths,cutPathCount:cutPaths.length,cutMappings,sharedCutMappings,hingeCandidates,ignoredOutlineDuplicateCount,contentBox,outlineId:outlineGroup?.id||'Outline',outlineDetected:!!outlineGroup};
+        const aspectRatio=heightMm/widthMm,majorAxis=Math.max(1,aspectRatio),minimumWidth=1/majorAxis,maximumWidth=50/majorAxis,defaultWidth=(minimumWidth+maximumWidth)/2;
+        state.imported={name:file.name,widthMm:defaultWidth,heightMm:defaultWidth*aspectRatio,widthBaseMm:defaultWidth,widthMinMm:minimumWidth,widthMaxMm:maximumWidth,aspectRatio,regions:[],outlinePaths,cutPaths,cutPathCount:cutPaths.length,cutMappings,sharedCutMappings,hingeCandidates,ignoredOutlineDuplicateCount,contentBox,outlineId:outlineGroup?.id||'Outline',outlineDetected:!!outlineGroup};
         state.base=style('#FFFFFF');
         const outlineMask=outlineGroup?(outlineGroup.querySelector('image')?PngLayers.whiteAlpha(await rasterSvgLayer(root,outlineGroup,'color',widthMm,heightMm,contentBox)):await rasterSvgLayer(root,outlineGroup,'pattern',widthMm,heightMm,contentBox)):importCanvas();
         if(!outlineGroup){const ctx=outlineMask.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(...importedPlacement(IMPORT_PIXELS))}
         const cutMask=cutGroup?await rasterSvgLayer(root,cutGroup,'cut',widthMm,heightMm,contentBox,ignoredCutIds):importCanvas(),mechanicalCutMask=cutGroup?await rasterSvgLayer(root,cutGroup,'mechanical-cut',widthMm,heightMm,contentBox,ignoredCutIds):importCanvas();
-        const cutOverlay=importCanvas(),cutOverlayCtx=cutOverlay.getContext('2d');cutOverlayCtx.drawImage(cutMask,0,0);const cutPixels=cutOverlayCtx.getImageData(0,0,IMPORT_PIXELS,IMPORT_PIXELS);for(let i=0;i<cutPixels.data.length;i+=4)if(cutPixels.data[i+3]>0){cutPixels.data[i]=cutPixels.data[i+1]=cutPixels.data[i+2]=0}cutOverlayCtx.putImageData(cutPixels,0,0);
+        if(cutGroup){binarizeCutMask(cutMask,96);binarizeCutMask(mechanicalCutMask,32);dilateCutMask(mechanicalCutMask,2)}
+        /* Use a 0.6px sub-pixel expansion only for the visible color/alpha gap.
+           Keep cutMask itself source-thin so owner and mechanics tests do not
+           inherit the display cleanup tolerance. */
+        const displayCutMask=importCanvas(),displayCutCtx=displayCutMask.getContext('2d');if(cutGroup)for(const [dx,dy] of [[-.6,0],[.6,0],[0,-.6],[0,.6]])displayCutCtx.drawImage(cutMask,dx,dy);displayCutCtx.drawImage(cutMask,0,0);
+        const cutOverlay=importCanvas(),cutOverlayCtx=cutOverlay.getContext('2d');cutOverlayCtx.drawImage(displayCutMask,0,0);const cutPixels=cutOverlayCtx.getImageData(0,0,IMPORT_PIXELS,IMPORT_PIXELS);for(let i=0;i<cutPixels.data.length;i+=4)if(cutPixels.data[i+3]>0){cutPixels.data[i]=cutPixels.data[i+1]=cutPixels.data[i+2]=0}cutOverlayCtx.putImageData(cutPixels,0,0);
         const outlineCtx=outlineMask.getContext('2d');state.imported.outlineMask=outlineMask;state.imported.outlineData=outlineCtx.getImageData(0,0,IMPORT_PIXELS,IMPORT_PIXELS);state.imported.cutData=cutMask.getContext('2d').getImageData(0,0,IMPORT_PIXELS,IMPORT_PIXELS);state.imported.mechanicalCutData=mechanicalCutMask.getContext('2d').getImageData(0,0,IMPORT_PIXELS,IMPORT_PIXELS);state.imported.cutOverlay=cutOverlay;
         state.imported.regions.push({id:'base',name:'Outline / Base',style:state.base,mask:outlineMask,maskData:state.imported.outlineData,role:'base'});
         for(let i=0;i<patternGroups.length;i++){
@@ -821,8 +848,8 @@
         state.imported.surfaceMask=outlineMask;state.imported.components=[];state.imported.componentsReady=false;
         state.imported.regionNames=state.imported.regions.map(region=>region.name);
         state.imported.summary='SVG loaded: '+file.name+' · Outline base + '+patternGroups.length+' Part'+(patternGroups.length===1?'':'s')+' · '+cutPaths.length+' unique cut path'+(cutPaths.length===1?'':'s');
-        state.source='svg';state.region='base';state.humidity=35;geometryKey='';
-        defer3DRefresh=true;renderUI();setCamera();$('#materialSection').scrollIntoView({behavior:'smooth',block:'start'});renderUI();
+        state.source='svg';state.region='base';state.humidity=35;state.layeredSvgSelected=true;geometryKey='';
+        defer3DRefresh=true;renderUI();setCamera();$('#outlineSizeControl').scrollIntoView({behavior:'smooth',block:'nearest'});
         const resume3D=()=>{defer3DRefresh=false;geometryKey='';refreshTexture()};
         if(window.requestIdleCallback)requestIdleCallback(resume3D,{timeout:1200});else setTimeout(resume3D,120);
         const importedSource=state.imported;
@@ -1135,30 +1162,33 @@
       const shapes={square:'<rect x="12" y="6" width="40" height="40"></rect>',diamond:'<path d="M32 4L58 26L32 48L6 26Z"></path>',rectangle:'<rect x="6" y="14" width="52" height="24"></rect>',ribbonStrip:'<rect x="5" y="19" width="54" height="14"></rect>',circle:'<circle cx="32" cy="26" r="20"></circle>',ellipse:'<ellipse cx="32" cy="26" rx="26" ry="13"></ellipse>',triangle:'<path d="M32 5L59 47H5Z"></path>',hexagon:'<path d="M6 26L18 7H46L58 26L46 45H18Z"></path>',petal:'<path d="M5 26C17 4 47 4 59 26C47 48 17 48 5 26Z"></path>'};
       return `<svg class="outline-thumb" viewBox="0 0 64 52" aria-hidden="true">${shapes[id]||shapes.square}</svg>`;
     }
+    function layeredSvgThumbnail(){return `<svg class="outline-thumb" viewBox="0 0 64 52" aria-hidden="true"><path d="M15 18h35v25H15zM21 12h29v6H21zM27 6h23v6H27z"></path></svg>`}
     /* ======================================================================
        01. UI RENDERER
        Regenerates all data-driven controls from state, then calls bindDynamic()
        so newly created buttons/inputs receive event handlers.
        ====================================================================== */
     function renderUI(){
-      const imported=state.source!=='library'&&state.imported;
-      $('#outlineSection').hidden=!!imported;
-      $('#patternSection').hidden=!!imported;
-      $('#materialStandard').hidden=state.source==='png';
-      $('#pngControls').hidden=state.source!=='png';
-      $('#uploadSize').hidden=!imported;
-      $('#useLibrary').hidden=!imported;
-      if(imported){$('#uploadStatus').textContent=state.imported.summary||(state.source==='svg'?'SVG loaded: ':'PNG loaded: ')+state.imported.name;$('#uploadStatus').dataset.error='false';}
-      if(imported){const width=Math.max(1,Math.min(50,Number(state.imported.widthMm)||10));const widthInput=$('#importWidthMm');if(widthInput){widthInput.value=width;const sizeText=$('#importedSizeText');if(sizeText)sizeText.textContent=sizeLabel();const scaleText=$('#importWidthScaleText');if(scaleText)scaleText.textContent=(width/(state.imported.widthBaseMm||10)).toFixed(2)+'×';}}
+      const importedSvg=state.source==='svg'&&state.imported;
+      $('#outlineSection').hidden=false;
+      $('#patternSection').hidden=false;
+      $('#patternSection').classList.toggle('pattern-disabled',!!importedSvg);
+      $('#patternSection').setAttribute('aria-disabled',String(!!importedSvg));
       const parts=editableParts();if(!parts.some(part=>part.id===state.region))state.region=parts[0].id;
       const o=outlines.find(x=>x.id===state.outline),p=state.pattern==='none'?NO_PATTERN:patterns.find(x=>x.id===state.pattern),st=activeStyle(),material=materialMetrics(st);st.actualCurvature=material.curvatureMagnitude;
       /* UI rebuilds can change the selected region or its material mapping.
          Force the next animation frame to solve the new deformation field. */
       deformationKey='';
-      $('#outlines').innerHTML=outlines.map(x=>`<button class="card outline-card ${x.id===state.outline?'selected':''}" data-outline="${x.id}">${outlineThumbnail(x.id)}<span><strong>${x.name}</strong></span></button>`).join('');
-      const bounds=scaleBounds(o),currentSize=sizeLabel(o),minSize=sizeLabel(o,bounds.min),maxSize=sizeLabel(o,bounds.max);
-      $('#outlineSizeControl').innerHTML=`<div class="outline-size"><div class="outline-size-head"><span>Size</span><strong id="outlineSizeText">${currentSize}</strong></div><input id="outlineScale" type="range" min="${bounds.min}" max="${bounds.max}" step="0.01" value="${scaleValue()}" aria-label="Proportional outline size"><div class="outline-size-limits"><span>${minSize}</span><span><strong id="outlineScaleText">${scaleValue().toFixed(2)}×</strong></span><span>${maxSize}</span></div></div>`;
-      const skipPattern=state.outline==='eyelashSvg',patternOptions=[NO_PATTERN,...patterns];$('#patterns').hidden=skipPattern;$('#patternSkip').hidden=!skipPattern;$('#patterns').innerHTML=skipPattern?'':patternOptions.map(x=>`<button class="card pattern-card ${x.id===state.pattern?'selected':''}" data-pattern="${x.id}" title="${x.family||x.name}">${mark(x.id)}<span><strong>${x.name}</strong></span><i></i></button>`).join('');
+      $('#outlines').innerHTML=outlines.map(x=>`<button class="card outline-card ${!state.layeredSvgSelected&&x.id===state.outline?'selected':''}" data-outline="${x.id}">${outlineThumbnail(x.id)}<span><strong>${x.name}</strong></span></button>`).join('')+`<button id="outlineLayeredSvg" class="card outline-card outline-upload-card ${state.layeredSvgSelected?'selected':''}" type="button" aria-label="Upload layered SVG">${layeredSvgThumbnail()}<span><strong>Layered SVG</strong></span></button>`;
+      const currentSize=sizeLabel(o);
+      if(importedSvg){
+        const bounds=importedWidthBounds(),width=state.imported.widthMm,height=width*state.imported.aspectRatio,scale=width/(state.imported.widthBaseMm||width),minLabel=`${formatMm(bounds.min)} × ${formatMm(bounds.min*state.imported.aspectRatio)} mm`,maxLabel=`${formatMm(bounds.max)} × ${formatMm(bounds.max*state.imported.aspectRatio)} mm`;
+        $('#outlineSizeControl').innerHTML=`<div class="outline-size"><div class="outline-size-head"><span>Size</span><strong id="importedSizeText">${formatMm(width)} × ${formatMm(height)} mm</strong></div><input id="importWidthMm" type="range" min="${bounds.min}" max="${bounds.max}" step="0.01" value="${width}" aria-label="Imported SVG size"><div class="outline-size-limits"><span>${minLabel}</span><span><strong id="importWidthScaleText">${scale.toFixed(2)}×</strong></span><span>${maxLabel}</span></div></div>`;
+      }else{
+        const bounds=scaleBounds(o),minSize=sizeLabel(o,bounds.min),maxSize=sizeLabel(o,bounds.max);
+        $('#outlineSizeControl').innerHTML=`<div class="outline-size"><div class="outline-size-head"><span>Size</span><strong id="outlineSizeText">${currentSize}</strong></div><input id="outlineScale" type="range" min="${bounds.min}" max="${bounds.max}" step="0.01" value="${scaleValue()}" aria-label="Proportional outline size"><div class="outline-size-limits"><span>${minSize}</span><span><strong id="outlineScaleText">${scaleValue().toFixed(2)}×</strong></span><span>${maxSize}</span></div></div>`;
+      }
+      const skipPattern=!importedSvg&&state.outline==='eyelashSvg',patternOptions=[NO_PATTERN,...patterns];$('#patterns').hidden=skipPattern;$('#patternSkip').hidden=!skipPattern;$('#patterns').innerHTML=skipPattern?'':patternOptions.map(x=>`<button class="card pattern-card ${x.id===state.pattern?'selected':''}" data-pattern="${x.id}" title="${x.family||x.name}" ${importedSvg?'disabled':''}>${mark(x.id)}<span><strong>${x.name}</strong></span><i></i></button>`).join('');
       const cutCount=state.pattern==='semiEllipse'?18:state.pattern==='nestedFrames'?6:isLibraryPattern()?libraryCutPaths().length:0,creaseCount=state.pattern==='rectangleCrease'?6:0,maskCount=state.pattern==='semiEllipse'?18:isLibraryPattern()?1:0;
       $('#layers').innerHTML=`<div class="layer">${mark('semiEllipse')}<div class="layer-name"><strong>SelectedPatternCutCurves</strong><small>PatternCutFilter → CutCurves</small></div><span class="semantic-count">${cutCount}</span></div><div class="layer">${mark('rectangleCrease')}<div class="layer-name"><strong>MappedCreasePattern</strong><small>CreaseFilter → Trim with Region</small></div><span class="semantic-count">${creaseCount}</span></div><div class="layer">${mark('semiEllipse')}<div class="layer-name"><strong>SelectedPatternCoatingMasks A</strong><small>18 unique masks; 108 duplicate records in the GHX</small></div><span class="semantic-count">${maskCount}</span></div>`;
       $('#region').innerHTML=parts.map(part=>`<option value="${part.id}">${part.name}</option>`).join('');$('#region').value=state.region;
@@ -1179,7 +1209,6 @@
       $('#fitOutput').innerHTML=fitOutputHTML(st);
       $('#fiberDirectionControl').innerHTML=rangeHTML('fiberDirection','Fiber',state.fiberDirection,180,'°',1);
       $('#humidityControl').innerHTML=`<div class="range"><label><span>Humidity</span><strong id="humidityText">${Math.round(state.humidity)}%</strong></label><input id="humidity" type="range" min="35" max="95" step="1" value="${state.humidity}" aria-label="Relative humidity"></div>`;
-      if(state.source==='png'){const png=pngMetrics();$('#pngFront').value=state.pngFront;$('#pngBack').value=state.pngBack;$('#pngFrontText').textContent=state.pngFront+'%';$('#pngBackText').textContent=state.pngBack+'%';$('#pngFitOutput').innerHTML=`<div><small>Front CMYK</small><strong>${formatPrintChannel(png.front)}%</strong></div><div><small>Back CMYK</small><strong>${formatPrintChannel(png.back)}%</strong></div><div><small>|ΔC|</small><strong>${formatPrintChannel(png.difference)}%</strong></div><div><small>|κ|</small><strong>${png.magnitude.toFixed(3)} mm⁻¹</strong></div>`;}
       const bitmap=bitmapForStyle(st);
       for(const selector of ['.mode-tabs','#gradientRange','.calculated-curvature','#actualCurvatureControl','#bendDirectionControl','#fitOutput'])$('#materialStandard').querySelector(selector).hidden=!!bitmap;
       if(bitmap)$('#colorEditor').innerHTML=bitmapControlsHTML(bitmap);
@@ -1213,15 +1242,14 @@
        and non-negative target curvature plus bend direction.
        ====================================================================== */
     function bindDynamic(){
-      const importSvg=async file=>{if(!file)return;const previous={source:state.source,imported:state.imported,base:state.base,region:state.region};try{await loadSvg(file);$('#linkedPngLabel').hidden=true}catch(error){Object.assign(state,previous);$('#uploadStatus').textContent=error.message;$('#uploadStatus').dataset.error='true';$('#linkedPngLabel').hidden=!error.message.startsWith('Select linked PNG')}};
-      const svgInput=$('#svgUpload');if(svgInput)svgInput.onchange=async e=>{pendingSvgFile=e.target.files?.[0];linkedPngFiles.clear();await importSvg(pendingSvgFile)};
-      $('#linkedPngFiles').onchange=async e=>{for(const file of e.target.files)linkedPngFiles.set(file.name,file);await importSvg(pendingSvgFile)};
-      $$('[data-bitmap-face]').forEach(input=>input.oninput=()=>{const region=bitmapForStyle(activeStyle());if(!region)return;const face=input.dataset.bitmapFace;region[face+'Opacity']=Math.max(0,Math.min(100,Number(input.value)||0));$('#bitmap-'+face+'-value').textContent=region[face+'Opacity']+'%';$('#bitmapMetrics').innerHTML=bitmapReadoutHTML(bitmapMetrics(region));deformationKey='';refreshTexture()});
-      const pngInput=$('#pngUpload');if(pngInput)pngInput.onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{await loadPng(file)}catch(error){$('#uploadStatus').textContent=error.message;$('#uploadStatus').dataset.error='true'}};
-      const useLibrary=$('#useLibrary');if(useLibrary)useLibrary.onclick=()=>{state.source='library';state.imported=null;state.outline='diamond';state.outlineScale=1;state.pattern='nestedFrames';state.region='base';geometryKey='';$('#uploadStatus').textContent='Using Outline library';renderUI();setCamera()};
-      const widthInput=$('#importWidthMm');if(widthInput)widthInput.oninput=()=>{if(state.imported){const next=Math.max(1,Math.min(50,Number(widthInput.value)||10));state.imported.widthMm=next;state.imported.heightMm=next*(state.imported.aspectRatio||1);geometryKey='';renderFlatPreviews();updateSceneMeta();const sizeText=$('#importedSizeText');if(sizeText)sizeText.textContent=sizeLabel();const scaleText=$('#importWidthScaleText');if(scaleText)scaleText.textContent=(next/(state.imported.widthBaseMm||10)).toFixed(2)+'×';refreshTexture()}};
-      $$('[data-outline]').forEach(b=>b.onclick=()=>{state.outline=b.dataset.outline;state.outlineScale=1;state.pattern='none';state.region='base';geometryKey='';toast(selectedOutline().name);renderUI();setCamera()});
-      $$('[data-pattern]').forEach(b=>b.onclick=()=>{if(state.outline==='eyelashSvg')return;state.pattern=b.dataset.pattern;if(state.pattern==='nestedFrames'||state.pattern==='herringboneRibbons'){state.outline='diamond';state.outlineScale=1}if(state.pattern==='rectNestedFrames'){state.outline='square';state.outlineScale=1}state.humidity=35;state.region='base';geometryKey='';const selected=state.pattern==='none'?NO_PATTERN:patterns.find(x=>x.id===state.pattern);toast(selected.name);renderUI();setCamera()});
+      const importSvg=async file=>{if(!file)return;const previous={source:state.source,imported:state.imported,base:state.base,region:state.region,humidity:state.humidity};try{await loadSvg(file);awaitingLinkedPngs=false}catch(error){Object.assign(state,previous);renderUI();if(error.message.startsWith('Select linked PNG')){awaitingLinkedPngs=true;toast('Click Layered SVG to select linked PNGs')}else toast(error.message)}};
+      const svgInput=$('#svgUpload');if(svgInput)svgInput.onchange=async e=>{pendingSvgFile=e.target.files?.[0];linkedPngFiles.clear();awaitingLinkedPngs=false;await importSvg(pendingSvgFile);e.target.value=''};
+      const outlineLayeredSvg=$('#outlineLayeredSvg');if(outlineLayeredSvg&&svgInput)outlineLayeredSvg.onclick=()=>{state.layeredSvgSelected=true;$$('[data-outline]').forEach(button=>button.classList.remove('selected'));outlineLayeredSvg.classList.add('selected');(awaitingLinkedPngs?$('#linkedPngFiles'):svgInput).click()};
+      $('#linkedPngFiles').onchange=async e=>{for(const file of e.target.files)linkedPngFiles.set(file.name,file);await importSvg(pendingSvgFile);e.target.value=''};
+      $$('[data-bitmap-face]').forEach(input=>input.oninput=()=>{const region=bitmapForStyle(activeStyle());if(!region)return;const face=input.dataset.bitmapFace,opacity=Math.max(0,Math.min(100,Number(input.value)||0)),otherFace=face==='front'?'back':'front';region[face+'Opacity']=opacity;region[otherFace+'Opacity']=100-opacity;const otherInput=$(`[data-bitmap-face="${otherFace}"]`);if(otherInput)otherInput.value=region[otherFace+'Opacity'];$('#bitmap-'+face+'-value').textContent=opacity+'%';$('#bitmap-'+otherFace+'-value').textContent=region[otherFace+'Opacity']+'%';$('#bitmapMetrics').innerHTML=bitmapReadoutHTML(bitmapMetrics(region));deformationKey='';refreshTexture()});
+      const widthInput=$('#importWidthMm');if(widthInput)widthInput.oninput=()=>{if(state.source==='svg'&&state.imported){const bounds=importedWidthBounds(),next=Math.max(bounds.min,Math.min(bounds.max,Number(widthInput.value)||bounds.min));state.imported.widthMm=next;state.imported.heightMm=next*state.imported.aspectRatio;geometryKey='';renderFlatPreviews();updateSceneMeta();const sizeText=$('#importedSizeText');if(sizeText)sizeText.textContent=sizeLabel();const scaleText=$('#importWidthScaleText');if(scaleText)scaleText.textContent=(next/(state.imported.widthBaseMm||next)).toFixed(2)+'×';refreshTexture()}};
+      $$('[data-outline]').forEach(b=>b.onclick=()=>{const replacingSvg=state.source==='svg'&&!!state.imported;state.layeredSvgSelected=false;if(replacingSvg){state.source='library';state.imported=null;resetMaterialDefaults()}else state.source='library';state.outline=b.dataset.outline;state.outlineScale=1;state.pattern='none';state.region='base';geometryKey='';deformationKey='';toast(selectedOutline().name);renderUI();setCamera()});
+      $$('[data-pattern]').forEach(b=>b.onclick=()=>{if(state.outline==='eyelashSvg')return;state.layeredSvgSelected=false;state.pattern=b.dataset.pattern;if(state.pattern==='nestedFrames'||state.pattern==='herringboneRibbons'){state.outline='diamond';state.outlineScale=1}if(state.pattern==='rectNestedFrames'){state.outline='square';state.outlineScale=1}state.humidity=35;state.region='base';geometryKey='';const selected=state.pattern==='none'?NO_PATTERN:patterns.find(x=>x.id===state.pattern);toast(selected.name);renderUI();setCamera()});
       const outlineScale=$('#outlineScale');if(outlineScale)outlineScale.oninput=e=>{state.outlineScale=clampedScale(e.target.value);const label=sizeLabel(),sizeText=$('#outlineSizeText'),scaleText=$('#outlineScaleText'),status=$('#sizeStatus');if(sizeText)sizeText.textContent=label;if(scaleText)scaleText.textContent=state.outlineScale.toFixed(2)+'×';if(status)status.textContent='Live · '+label;renderFlatPreviews();updateSceneMeta();if(filmGroup){const builtScale=filmGroup.userData.outlineScale||1;filmGroup.scale.setScalar(scaleValue()/builtScale)}if(controls){controls.minDistance=.7;controls.maxDistance=26*Math.max(1,scaleValue())}clearTimeout(outlineScaleTimer);outlineScaleTimer=setTimeout(()=>{geometryKey='';refreshTexture()},120)};
       $$('[data-mode]').forEach(button=>button.onclick=()=>{
         const mode=button.dataset.mode,current=activeStyle();
@@ -1260,8 +1288,6 @@
       };
       $('#fiberDirection').oninput=e=>{state.fiberDirection=+e.target.value;deformationKey='';$('#fiberDirectionText').textContent=state.fiberDirection+'°';updateSceneMeta()};
       $('#humidity').oninput=e=>{state.humidity=+e.target.value;deformationKey='';$('#humidityText').textContent=Math.round(state.humidity)+'%';updateSceneMeta()};
-      const updatePngOpacity=()=>{state.pngFront=Number($('#pngFront')?.value)||0;state.pngBack=Number($('#pngBack')?.value)||0;$('#pngFrontText').textContent=state.pngFront+'%';$('#pngBackText').textContent=state.pngBack+'%';refreshTexture();renderUI()};
-      if($('#pngFront'))$('#pngFront').oninput=updatePngOpacity;if($('#pngBack'))$('#pngBack').oninput=updatePngOpacity;
       const setTargetCurvature=value=>{updateStyle({actualCurvature:Math.max(0,Number(value)||0)});const material=materialMetrics(activeStyle());activeStyle().actualCurvature=material.curvatureMagnitude;deformationKey='';const range=$('#actualCurvature'),number=$('#actualCurvatureNumber');if(range)range.value=material.curvatureMagnitude.toFixed(3);if(number)number.value=material.curvatureMagnitude.toFixed(3);const output=$('#fitOutput');if(output)output.innerHTML=fitOutputHTML(activeStyle());refreshTexture()};
       $('#actualCurvature').oninput=e=>setTargetCurvature(e.target.value);
       $('#actualCurvatureNumber').onchange=e=>setTargetCurvature(e.target.value);
@@ -1418,7 +1444,7 @@
              /* Imported SVGs retain the complete display grid. The alphaMap
                 provides the visible silhouette while the separate mechanics
                 graph handles cut connectivity. */
-             const keep=importedTriangleVisible(regionId,triangle);
+              const keep=importedTriangleVisible(regionId,triangle);
             if(keep)appendTriangle(store,triangle,span);
           }
         }
@@ -1432,24 +1458,23 @@
     /* Assemble one or more Three.js Mesh objects that share the same material.
        P01 creates base + 18 independently deformable coating/cut parts. */
     function createFilmAssembly(){
-      const group=new THREE.Group(),materialOptions={color:0xffffff,side:THREE.DoubleSide,transparent:true,alphaTest:state.source==='svg'?.35:.05},material=new THREE.MeshBasicMaterial(materialOptions);
+     const group=new THREE.Group(),materialOptions={color:0xffffff,side:THREE.DoubleSide,transparent:true,alphaTest:state.source==='svg'?.01:.05},material=new THREE.MeshBasicMaterial(materialOptions);
        /* Imported SVGs use one display/mechanics mesh per semantic region.
           Connected-component analysis remains available for diagnostics and
           cut validation, but it must not merge Base and Part deformation into
           one signed curvature field. */
-       const useSvgComponents=false;
        const ids=state.source==='svg'&&state.imported?state.imported.regions.map((_,index)=>index):state.source==='library'?(state.pattern==='semiEllipse'?[0,...P01_REGIONS.map((_,i)=>i+1)]:state.pattern==='nestedFrames'?[0,1,2,3]:[0]):[0],parts=[];
       for(const regionId of ids){
         const partMaterial=state.source==='svg'&&parts.length?new THREE.MeshBasicMaterial(materialOptions):material,geometry=buildPartGeometry(regionId),partMesh=new THREE.Mesh(geometry,partMaterial),millimeter=geometry.attributes.materialMm.array.slice();
         partMesh.frustumCulled=false;partMesh.userData.regionId=regionId;group.add(partMesh);
-         parts.push({regionId:useSvgComponents?null:regionId,componentId:useSvgComponents?regionId:null,mesh:partMesh,initial:geometry.attributes.position.array.slice(),millimeter});
+          parts.push({regionId,mesh:partMesh,initial:geometry.attributes.position.array.slice(),millimeter});
         /* SVG mechanics are solved on a separate node graph. Keep that graph
            deliberately coarser than the display mesh: a multi-layer upload can
            otherwise create tens of thousands of nodes per layer and block the
            browser during the first deformation solve. Fast preview uses one
            low-resolution mesh per original Pattern region; the narrow alpha
            slit carries the visible cut. */
-        if(state.source==='svg'){
+         if(state.source==='svg'){
             const mechanicsGrid=24;
              const maskData=state.imported.regions[regionId].maskData;
              const mechanicsOptions={maskData,ownerId:regionId,regionWeights:null,hingeReference:state.imported.regions[regionId].hingeReference||null,ignoreCuts:false};
@@ -1798,9 +1823,9 @@
          texture turns the cut into raised black strips after deformation. */
       const textureView=state.viewMode==='3d'?(state.surface==='back'?'display-back':'display-front'):state.surface;
       const textureCanvas=state.source==='svg'&&state.imported?importedMaterialCanvas(textureView):design(textureView);
-      texture=new THREE.CanvasTexture(textureCanvas);texture.encoding=THREE.sRGBEncoding;texture.needsUpdate=true;
+       texture=new THREE.CanvasTexture(textureCanvas);texture.encoding=THREE.sRGBEncoding;texture.minFilter=THREE.NearestFilter;texture.magFilter=THREE.NearestFilter;texture.generateMipmaps=false;texture.needsUpdate=true;
        if(state.source==='svg'&&state.imported){
-          for(const part of filmParts){if(part.alphaTexture)part.alphaTexture.dispose();const alphaCanvas=part.componentId!=null?importedComponentAlpha(part.componentId):importedRegionAlpha(part.regionId);part.alphaTexture=new THREE.CanvasTexture(alphaCanvas);part.alphaTexture.minFilter=THREE.NearestFilter;part.alphaTexture.magFilter=THREE.NearestFilter;part.alphaTexture.needsUpdate=true;part.mesh.material.map=texture;part.mesh.material.alphaMap=part.alphaTexture;part.mesh.material.needsUpdate=true}
+          for(const part of filmParts){if(part.alphaTexture)part.alphaTexture.dispose();const alphaCanvas=importedRegionAlpha(part.regionId,1000,textureView);part.alphaTexture=new THREE.CanvasTexture(alphaCanvas);part.alphaTexture.minFilter=THREE.NearestFilter;part.alphaTexture.magFilter=THREE.NearestFilter;part.alphaTexture.needsUpdate=true;part.mesh.material.map=texture;part.mesh.material.alphaMap=part.alphaTexture;part.mesh.material.needsUpdate=true}
       }else{
         alphaTexture=new THREE.CanvasTexture(filmAlpha());alphaTexture.needsUpdate=true;for(const material of filmMaterials){material.map=texture;material.alphaMap=alphaTexture;material.needsUpdate=true}
       }
