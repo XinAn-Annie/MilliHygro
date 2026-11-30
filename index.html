@@ -599,7 +599,26 @@
     }
     function paintImportedRegion(ctx,region,s,view,applyBitmapOpacity=true){
       if(region.bitmap){ctx.save();ctx.globalAlpha=applyBitmapOpacity?(view==='back'||view==='display-back'?region.backOpacity:region.frontOpacity)/100:1;ctx.drawImage(region.bitmap,0,0,s,s);ctx.restore();return}
-      const layer=document.createElement('canvas');layer.width=layer.height=s;const paint=layer.getContext('2d');paint.fillStyle=fill(paint,region.style,s,view);paint.fillRect(0,0,s,s);paint.globalCompositeOperation='destination-in';paint.drawImage(region.mask,0,0,s,s);ctx.drawImage(layer,0,0);
+      const components=importedRegionColorComponents(region),parts=components.length?components:[{mask:region.mask,bounds:[0,0,IMPORT_PIXELS,IMPORT_PIXELS]}];
+      for(const component of parts){const layer=document.createElement('canvas');layer.width=layer.height=s;const paint=layer.getContext('2d'),[x,y,w,h]=component.bounds,scale=s/IMPORT_PIXELS,bounds=[x*scale,y*scale,w*scale,h*scale];paint.fillStyle=fill(paint,region.style,s,view,bounds);paint.fillRect(0,0,s,s);paint.globalCompositeOperation='destination-in';paint.drawImage(component.mask,...bounds);ctx.drawImage(layer,0,0)}
+    }
+    function importedRegionColorComponents(region){
+      if(region.colorComponents)return region.colorComponents;
+      const size=IMPORT_PIXELS,data=region.maskData.data,total=size*size,visited=new Uint8Array(total),queue=new Int32Array(total),components=[];
+      for(let seed=0;seed<total;seed++){
+        if(visited[seed]||data[seed*4+3]<=32)continue;
+        let head=0,tail=0,minX=size,minY=size,maxX=-1,maxY=-1;queue[tail++]=seed;visited[seed]=1;
+        while(head<tail){const index=queue[head++],x=index%size,y=(index/size)|0;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);
+          if(x>0){const n=index-1;if(!visited[n]&&data[n*4+3]>32){visited[n]=1;queue[tail++]=n}}
+          if(x+1<size){const n=index+1;if(!visited[n]&&data[n*4+3]>32){visited[n]=1;queue[tail++]=n}}
+          if(y>0){const n=index-size;if(!visited[n]&&data[n*4+3]>32){visited[n]=1;queue[tail++]=n}}
+          if(y+1<size){const n=index+size;if(!visited[n]&&data[n*4+3]>32){visited[n]=1;queue[tail++]=n}}
+        }
+        if(tail<4)continue;
+        const imageData=new ImageData(maxX-minX+1,maxY-minY+1);for(let i=0;i<tail;i++){const index=queue[i],x=index%size,y=(index/size)|0,sourceOffset=index*4,targetOffset=((y-minY)*imageData.width+x-minX)*4;imageData.data[targetOffset]=imageData.data[targetOffset+1]=imageData.data[targetOffset+2]=255;imageData.data[targetOffset+3]=data[sourceOffset+3]}
+        const mask=document.createElement('canvas');mask.width=imageData.width;mask.height=imageData.height;mask.getContext('2d').putImageData(imageData,0,0);components.push({mask,bounds:[minX,minY,imageData.width,imageData.height]});
+      }
+      region.colorComponents=components;return components;
     }
     function bitmapControlsHTML(region){
       const p=bitmapMetrics(region);
@@ -907,7 +926,7 @@
     function surfaceColor(st,hex,view){return view==='front'||view==='back'?mixWithWhite(hex,surfaceInkPercent(st,view)):hex}
     /* Return either a solid fill or a CanvasGradient for a material region.
        Concentration Gradient always runs from white/zero toward target color. */
-    function fill(ctx,st,s,view='display'){ctx.globalAlpha=1;const colorA=surfaceColor(st,st.colorA,view),colorB=surfaceColor(st,st.colorB,view);if(st.mode==='solid')return colorA;const a=st.angle*Math.PI/180,c=s/2,d=s*.52,g=ctx.createLinearGradient(c-Math.cos(a)*d,c-Math.sin(a)*d,c+Math.cos(a)*d,c+Math.sin(a)*d);g.addColorStop(0,st.mode==='concentration'?'#fff':colorA);g.addColorStop(1,st.mode==='concentration'?colorA:colorB);return g}
+    function fill(ctx,st,s,view='display',bounds=null){ctx.globalAlpha=1;const colorA=surfaceColor(st,st.colorA,view),colorB=surfaceColor(st,st.colorB,view);if(st.mode==='solid')return colorA;const a=st.angle*Math.PI/180,cx=bounds?bounds[0]+bounds[2]/2:s/2,cy=bounds?bounds[1]+bounds[3]/2:s/2,half=bounds?(Math.abs(Math.cos(a))*bounds[2]+Math.abs(Math.sin(a))*bounds[3])/2:s*.52,dx=Math.cos(a)*half,dy=Math.sin(a)*half,g=ctx.createLinearGradient(cx-dx,cy-dy,cx+dx,cy+dy);g.addColorStop(0,st.mode==='concentration'?'#fff':colorA);g.addColorStop(1,st.mode==='concentration'?colorA:colorB);return g}
     /* Trace one fish-scale semicircular CUT curve. It is intentionally open. */
     function traceP01Cut(ctx,x0,y0,s){const c=s/2,u=s/designSpanMm(),scale=scaleValue(),toX=x=>c+x*u*scale,toY=y=>c-y*u*scale;ctx.beginPath();ctx.moveTo(toX(x0),toY(y0));ctx.ellipse(toX(x0),toY(y0+.5),u*scale,.5*u*scale,0,Math.PI/2,-Math.PI/2,true)}
     /* Close the fish-scale arc with its hinge line to create a fillable coating
