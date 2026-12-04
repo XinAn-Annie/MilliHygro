@@ -12,6 +12,7 @@ MilliHygro 是一个用于双面 CMYK 浓度分配与曲率反求的交互式设
 
 - `index.html`：当前网页入口及主要交互逻辑。
 - `assets/`：Three.js、OrbitControls 和 PNG 图层处理依赖。
+- Custom Import 直接使用用户上传的 SVG 作为形变模拟输入；未上传前左侧工作区保持空白。
 - `make_svg.py`：SVG 资源生成脚本。
 - `README_CurvatureInverse_0911_4.md`：拟合模型、反求计算和验证说明。
 - `MilliHygro_Web_Design_Specification.md`：网页视觉与交互设计规范。

@@ -18,13 +18,12 @@
        changed during this cleanup.
        ======================================================================== */
 
-    :root{--ink:#20232a;--muted:#777a82;--line:#deddd8;--paper:#f5f4f0;--panel:#fffefb;--accent:#7357ff;--coral:#f05645}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{color:inherit}.app{min-height:100vh;display:flex;flex-direction:column}.layout{flex:1;min-height:calc(100vh - 102px);display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,1fr)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ui-page);color:var(--ui-ink)}body{font-family:var(--font-ui)}button,input,select{font:inherit}button{color:inherit}.app{min-height:100vh;display:flex;flex-direction:column}.layout{flex:1;min-height:calc(100vh - 102px);display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,1fr)}
     .tabs{display:flex;align-items:center;background:#e9e8e4;padding:4px;border-radius:11px;gap:3px}.tabs button{border:0;background:transparent;border-radius:8px;padding:8px 11px;font-size:16.5px;color:#666970;cursor:pointer}.tabs button.active{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 2px 9px #25262a17}.stage{flex:1;min-height:360px;position:relative;overflow:hidden}.stage canvas{display:block;width:100%;height:100%;cursor:grab}.gesture,.offline{position:absolute;left:16px;bottom:14px;padding:7px 10px;border-radius:8px;color:#7d7f84;background:#ffffffc7;font-size:15px}.offline{left:50%;bottom:50%;transform:translate(-50%,50%);font-size:18px;color:#6d5760;text-align:center;line-height:1.6;display:none}.toast{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 15px;border-radius:10px;font-size:16.5px}input[type=range]{width:100%;height:4px;appearance:none;border-radius:4px;outline:0;background:#deddd8;accent-color:var(--accent)}input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--accent);cursor:pointer}
     .controls{border-left:1px solid var(--line);background:var(--panel)}.scroll{height:calc(100vh - 102px);overflow-y:auto}.section{padding:24px;border-bottom:1px solid #e7e5df}.title{display:flex;gap:11px;align-items:flex-start;margin-bottom:17px}.title>span{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--ink);color:#fff;font-size:15px;font-weight:800}.title h2{margin:0;font-size:21px}.title p{margin:4px 0 0;color:#8a8d93;font-size:15px}.outline-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{border:1px solid #dfddd7;border-radius:11px;background:#fbfaf7;cursor:pointer;transition:.18s}.card:hover{border-color:#bcb8ae;transform:translateY(-1px)}.card.selected{border-color:var(--accent);box-shadow:0 0 0 2px #7357ff1a;background:#fbfaff}.outline-card{display:flex;align-items:center;gap:10px;min-height:68px;padding:10px;text-align:left}.outline-card strong,.outline-card small,.pattern-card strong,.pattern-card small{display:block}.outline-card strong,.pattern-card strong{font-size:16.5px}.outline-card small,.pattern-card small{margin-top:3px;color:#92949a;font-size:13.5px}.pattern-skip{padding:11px 10px;border:1px dashed #aeb8cc;background:#f6f8fd;color:#5e6673;font-size:12px;line-height:1.5}.pattern-skip strong{display:block;margin-bottom:3px;color:#354f91;font-size:13.5px}.pattern-list{display:grid;gap:7px}.pattern-card{min-height:57px;display:grid;grid-template-columns:46px 1fr 10px;align-items:center;gap:10px;padding:8px 11px;text-align:left}.pattern-card>i{width:7px;height:7px;border-radius:50%;border:1px solid #bebbc0}.pattern-card.selected>i{border:2px solid #fff;background:var(--accent);box-shadow:0 0 0 2px var(--accent)}.layer{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;min-height:54px;padding:8px;border:1px solid #e1dfda;border-radius:10px;background:#faf9f6}.layer .mark{width:34px;height:34px}.layer-name{border:0;background:transparent;padding:0;text-align:left}.layer-name strong,.layer-name small{display:block}.layer-name strong{font-size:15px}.layer-name small{margin-top:3px;color:#96989d;font-size:12px}.semantic-count{font-size:13.5px;font-weight:700;color:var(--accent);white-space:nowrap}.field-label{display:block;margin-bottom:7px;color:#777a80;font-size:13.5px;font-weight:700}.select{width:100%;height:39px;border:1px solid #ddd9d2;border-radius:9px;padding:0 11px;background:#faf9f6;font-size:16.5px}.mode-tabs{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr)}.mode-tabs button{padding:8px 4px}.color-editor{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.zero{min-height:49px;display:flex;align-items:center;gap:9px;border:1px solid #dedbd5;border-radius:9px;padding:7px 9px;background:#faf9f6}.zero{font-size:13.5px;color:#888}.zero:before{content:"";width:31px;height:31px;border-radius:7px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 50%/9px 9px}.palette button.active{outline-color:var(--ink)}.range{margin-top:15px}.range label{display:flex;justify-content:space-between;margin-bottom:9px;color:#74777d;font-size:13.5px}.range strong{color:var(--ink);font-size:15px}.exports{display:grid;grid-template-columns:1fr 1fr;gap:7px}.exports button{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid #dedbd5;border-radius:10px;background:#faf9f6;text-align:left;cursor:pointer}.exports button:hover{border-color:var(--accent)}.exports b{font-size:27px;color:var(--accent)}.exports strong,.exports small{display:block}.exports strong{font-size:13.5px}.exports small{margin-top:3px;color:#9a9ca1;font-size:12px}
     @media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 380px}}@media(max-width:820px){.layout{display:block}.controls{border-left:0;border-top:1px solid var(--line)}.scroll{height:auto}}@media(max-width:560px){.section{padding:22px 16px}}
 
     /* Layout and visual system based on the supplied interface reference. */
-    :root{--ink:#202226;--muted:#747980;--line:#c9ced8;--paper:#fff;--panel:#f7f8fa;--accent:#6379b7;--accent-soft:#dfe5f4}
     html,body{height:100%;overflow:hidden;background:#fff}.app{height:100vh;min-height:0}.layout{height:100vh;min-height:0;display:grid;grid-template-columns:minmax(0,73fr) minmax(320px,27fr);background:#fff}.workspace{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,62fr) minmax(260px,38fr);background:#fff}.three-panel{position:relative;min-height:0;border-bottom:1px solid #bfc6d3;background:#fff}.stage{height:100%;min-height:0;background:#fff}.stage canvas{cursor:grab}.scene-meta{position:absolute;z-index:3;top:14px;left:18px;right:18px;display:flex;align-items:center;gap:12px;pointer-events:none;color:#777c83;font-size:18px;font-weight:700;letter-spacing:.01em}.scene-meta span:last-child{margin-left:auto;font-size:15px;font-weight:600}.gesture{left:18px;bottom:14px;border:1px solid #d8dce3;border-radius:2px;background:#fffffff0;color:#777c83}.offline{border-radius:2px;background:#fff;border:1px solid #ccd1da}.pattern-views{min-height:0;display:grid;grid-template-columns:1fr 1fr;background:#fff}.pattern-view{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px 22px 32px;border-right:1px dashed #bfc7d6;overflow:hidden}.pattern-view:last-child{border-right:0}.pattern-view canvas{display:block;width:min(70%,300px);height:auto;max-height:100%;aspect-ratio:1}.pattern-view>strong{position:absolute;left:18px;bottom:9px;color:#70757c;font-size:16.5px;font-weight:600}.controls{min-width:0;min-height:0;border-left:1px solid #aeb6c4;background:#f3f4f6}.side-brand{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #b9bec8;background:#e2e3e5}.side-brand strong,.side-brand span{display:block}.side-brand strong{font-size:22.5px}.side-brand span{margin-top:2px;color:#646970;font-size:13.5px}.side-brand small{color:#737981;font-size:12px;letter-spacing:.08em}.scroll{height:calc(100vh - 52px);padding:7px;overflow-y:auto;scrollbar-color:#bcc1ca #eceef1;scrollbar-width:thin}.section{margin-bottom:7px;padding:8px;border:1px solid #c2c8d2;background:#fff}.section>.title{margin:-8px -8px 8px;padding:6px 8px;align-items:center;gap:7px;border-bottom:1px solid #c3c9d4;background:#dfe5f4}.title>span{width:21px;height:21px;border-radius:1px;background:#343942;font-size:12px}.title h2{font-size:19.5px}.title p{margin-top:2px;color:#747b86;font-size:12px}.outline-grid{grid-template-columns:repeat(3,1fr);gap:5px}.card{border:1px solid #d1d8e8;border-radius:4px;background:#fff}.card:hover{border-color:#8496c5;transform:none}.card.selected{border-color:#7187c2;box-shadow:inset 0 -7px 0 #dfe6fb,0 0 0 1px #7187c2;background:#f8faff}.outline-card{min-width:0;min-height:91px;padding:8px 4px 10px;display:flex;flex-direction:column;justify-content:center;gap:7px;text-align:center}.outline-card strong,.pattern-card strong{font-size:13.5px}.outline-card small,.pattern-card small{margin-top:2px;font-size:10.5px}.shape{width:50px;height:31px;background:#eef0f4;border-color:#25282d}.shape.circle{width:34px;height:34px}.shape.ellipse{height:23px}.pattern-list{grid-template-columns:repeat(3,1fr);gap:5px}.pattern-card{position:relative;min-width:0;min-height:91px;padding:8px 4px 10px;display:flex;flex-direction:column;justify-content:center;gap:7px;text-align:center}.pattern-card>i{position:absolute;right:6px;top:6px}.mark{width:56px;height:43px;border-radius:2px;background-color:#f3f4f6}.mark.semiEllipse{background-color:#f1f3f7;background-image:radial-gradient(ellipse at left center,transparent 54%,#25282d 57% 59%,transparent 62%);background-size:14px 12px}.mark.rectangleCrease{color:#25282d}.layer-list{gap:4px}.layer{min-height:47px;padding:5px;border-color:#d4d8df;border-radius:2px;background:#fafbfc}.layer .mark{width:30px;height:30px}.layer-name strong{font-size:12px}.layer-name small{font-size:10.5px}.semantic-count{color:#50689f;font-size:12px}.field-label{margin-bottom:5px;color:#545a63}.select{height:32px;border-color:#c8cdd6;border-radius:1px;background:#fff;font-size:13.5px}.tabs{border-radius:2px;background:#eceef2}.tabs button{border-radius:1px;color:#60656d}.tabs button.active{background:#fff;box-shadow:inset 0 -2px 0 #6379b7;color:#202226}.mode-tabs{margin-top:7px}.mode-tabs button,.view-tabs button,.surface-tabs button{padding:7px 3px;font-size:12px}.view-tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:5px}.surface-tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:8px}.color-editor{margin-top:8px}.color-end,.zero{min-height:43px;border-color:#cdd1d8;border-radius:2px;background:#fafbfc}.color-end input{width:28px;height:28px}.palette{margin:8px 0 2px}.palette button{width:24px;height:24px;border-width:2px}.range{margin-top:10px}.range label{margin-bottom:6px}.cmyk{margin-top:9px;border-color:#cbd0d8;border-radius:2px}.cmyk div{padding:7px 4px;background:#fafbfc}.cmyk.gradient-summary{grid-template-columns:1fr 1fr}.cmyk.gradient-summary div:last-child{border-right:0}.toggles{margin-top:9px;gap:12px}.animation-controls{margin-top:11px;display:flex;align-items:center;gap:7px}.round{width:30px;height:30px;border-radius:2px;background:#fff}.round.primary{background:#343942}.timeline{margin-left:2px}.metrics{margin-top:10px;grid-template-columns:1fr 1fr;gap:5px}.metrics article{padding:7px 8px;border-color:#d1d5dc;border-radius:2px;background:#fafbfc}.metrics strong{margin:2px 0;font-size:16.5px}.metrics span,.metrics small{font-size:10.5px}.note{margin-top:9px;padding:8px;border-radius:2px;background:#e7eaf1;color:#626a78}.note strong{color:#343942}.exports{gap:5px}.exports button{padding:8px;border-color:#ccd1d9;border-radius:2px;background:#fafbfc}.exports button:hover{border-color:#7187c2}.exports b{color:#50689f;font-size:22.5px}
     @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 330px}.workspace{grid-template-rows:minmax(0,58fr) minmax(240px,42fr)}.pattern-view canvas{width:min(78%,250px)}}
     .three-panel{display:block}.three-panel .stage{height:100%}
@@ -45,10 +44,17 @@
 
     /* MilliHygro spacing and typography system: 4px base unit. */
     :root{
-      --font-ui:"Open Sans",Arial,sans-serif;
+      --font-ui:"Open Sans",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
       --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
-      --space-5:24px;--space-6:32px;--space-7:40px;--space-8:48px;
-      --control-surface:#fafbfc;--selected-surface:#f8faff
+      --space-5:24px;--space-6:32px;
+      --ui-ink:#202226;--ui-secondary:#545a63;--ui-muted:#747980;
+      --ui-page:#fff;--ui-panel:#f3f4f6;--ui-surface:#fff;--ui-control:#fafbfc;
+      --ui-border:#c9ced8;--ui-accent:#6379b7;--ui-accent-soft:#dfe5f4;
+      --ui-selected:#f8faff;--ui-danger:#a15b2a;
+      --ink:var(--ui-ink);--muted:var(--ui-muted);--line:var(--ui-border);
+      --paper:var(--ui-page);--panel:var(--ui-panel);--accent:var(--ui-accent);
+      --accent-soft:var(--ui-accent-soft);--control-surface:var(--ui-control);
+      --selected-surface:var(--ui-selected)
     }
     html,body,button,input,select,textarea{font-family:var(--font-ui)}
     .preview h1{font-family:var(--font-ui)}
@@ -166,12 +172,7 @@
 
     /* 0911.3 — quiet, compact studio UI. Geometry and export behavior are
        intentionally untouched by this visual layer. */
-    :root{
-      --ink:#191b20;--muted:#777d88;--line:#e3e6eb;--paper:#f6f7f9;
-      --panel:#f2f3f6;--accent:#5b66e8;--accent-soft:#eef0ff;
-      --control-surface:#f8f9fb;--selected-surface:#f5f6ff
-    }
-    body{background:var(--paper);color:var(--ink);letter-spacing:-.01em}
+    body{background:var(--paper);color:var(--ink);letter-spacing:normal}
     .layout{grid-template-columns:minmax(0,1fr) 400px;background:var(--paper)}
     .workspace{grid-template-rows:minmax(0,66fr) minmax(220px,34fr);gap:1px;background:var(--line)}
     .three-panel,.pattern-views{border:0;background:#fff}
@@ -284,10 +285,440 @@
       .workspace{height:820px;grid-template-rows:540px 280px}
       .outline-grid,.pattern-list{grid-template-columns:repeat(4,minmax(0,1fr))}
     }
-    .outline-upload-card{cursor:pointer}.outline-upload-card:focus-visible{outline:2px solid #6379b7;outline-offset:2px}.section[hidden],.material-standard[hidden]{display:none!important}.pattern-disabled .pattern-list{opacity:.42;pointer-events:none}.pattern-disabled .title h2{color:#8c929c}
+    /* Shared workflow controls and section hierarchy follow the published
+       MilliHygro design tokens instead of the older compact visual override. */
+    .layout{grid-template-columns:minmax(0,72fr) minmax(380px,28fr)}
+    .workspace{grid-template-rows:minmax(0,62fr) minmax(260px,38fr)}
+    .controls{border-left:1px solid #aeb6c4;background:#f3f4f6}
+    .side-brand{height:64px;padding:0 16px;background:#e2e3e5}
+    .side-brand strong{font-size:22.5px;letter-spacing:0}
+    .side-brand span{font-size:13.5px}
+    .side-brand small{border-radius:1px;font-size:12px}
+    .scroll{height:calc(100vh - 64px);padding:12px}
+    .scene-meta{top:16px;left:24px;right:24px;gap:12px;color:#777c83;font-size:18px;font-weight:700;letter-spacing:.01em}
+    .scene-meta-values{display:grid;gap:4px}
+    .scene-meta-values span,.scene-meta-values span:last-child{width:auto;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#777c83;font-size:18px;font-weight:700;line-height:1.3;letter-spacing:.01em}
+    .scene-meta>#sizeStatus{margin-left:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#606672;font-size:15px;font-weight:600;line-height:1.3}
+    .gesture{left:24px;bottom:16px;padding:8px 12px;border:1px solid #d8dce3;border-radius:1px;background:#fffffff0;color:#777c83;font-size:12px}
+    .pattern-view{grid-template-columns:minmax(150px,1fr) minmax(170px,220px);gap:24px;padding:24px 24px 44px}
+    .pattern-view canvas{width:min(100%,260px);max-height:calc(100% - 4px)}
+    .pattern-view>strong{display:block;left:24px;bottom:16px;color:#70757c;font-size:16.5px;font-weight:600}
+    .print-readout{position:static;width:100%;max-width:220px;padding:12px;align-self:center;justify-self:end;border:1px solid #c8ced9;border-radius:0;background:#fff;box-shadow:none}
+    .print-readout>span{color:#717782;font-size:10.5px;font-weight:700;letter-spacing:.04em}
+    .part-color-list{gap:8px;margin-top:8px}
+    .part-color-row{grid-template-columns:32px minmax(0,1fr);gap:8px;padding-top:8px}
+    .part-color-swatch{width:32px;height:32px;border-radius:0}
+    .part-color-copy strong{font-size:12px;font-weight:700;white-space:normal;overflow:visible;text-overflow:clip}
+    .part-color-copy small{margin-top:4px;font-size:10.5px;color:#727984}
+    .part-color-copy small:nth-of-type(n+2){display:block}
+    .section{margin:0 0 12px;padding:16px;border:1px solid #c2c8d2;border-radius:0;background:#fff;box-shadow:none}
+    .section>.title{margin:-16px -16px 16px;padding:12px 16px;gap:12px;border-bottom:1px solid #c3c9d4;background:#dfe5f4}
+    .title>span{width:28px;height:28px;border-radius:1px;background:#343942;font-size:12px;font-weight:800}
+    .title h2{font-size:19.5px;line-height:1.3;letter-spacing:0}
+    .outline-grid,.pattern-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .card{border:1px solid #d1d8e8;border-radius:4px;background:#fff;transition:border-color .15s,background .15s,box-shadow .15s}
+    .card:hover{border-color:#8496c5;transform:none}
+    .card.selected{border-color:#7187c2;background:#f8faff;box-shadow:inset 0 -7px 0 #dfe6fb,0 0 0 1px #7187c2}
+    .outline-card,.pattern-card{min-height:112px;padding:12px 8px 14px;gap:10px}
+    .outline-card strong,.pattern-card strong{font-size:13.5px;line-height:1.25}
+    .outline-card small,.pattern-card small{display:block;font-size:10.5px}
+    .outline-thumb{width:56px;height:44px}
+    .pattern-thumb{width:56px;height:44px;border:1px solid #d2d7df;border-radius:2px;background:#f7f8fa}
+    .pattern-card>i{display:none}
+    .field-label{margin-bottom:8px;color:#545a63;font-size:13.5px;font-weight:700;text-transform:none;letter-spacing:0}
+    .select{height:44px;padding:0 12px;border-color:#c8cdd6;border-radius:1px;background:#fff;font-size:13.5px}
+    .mode-tabs{margin-top:12px;gap:4px}
+    .mode-tabs button{min-height:44px;padding:8px 6px;font-size:12px}
+    .tabs{border-radius:2px;background:#eceef2}
+    .tabs button{border-radius:1px;font-size:12px}
+    .tabs button.active{border-radius:1px;box-shadow:inset 0 -2px 0 #6379b7;color:#202226}
+    .range{margin-top:16px}
+    .range label{margin-bottom:8px;font-size:13.5px}
+    .range strong{font-size:15px}
+    input[type=range]{height:4px;background:#deddd8}
+    input[type=range]::-webkit-slider-thumb{width:15px;height:15px;border-width:4px}
+    .inline-color-picker{padding:16px;border:1px solid #aeb7c7;border-radius:0}
+    .color-plane{height:142px;border-radius:0;border-color:#aeb5c0}
+    .color-hue{height:15px;margin-top:12px;border-radius:0}
+    .inline-color-picker .cmyk-input-grid{margin-top:12px}
+    .cmyk-input-grid{gap:8px}
+    .cmyk-input{padding:8px;border-radius:0}
+    .cmyk-input input{height:32px;font-size:12px}
+    .gradient-presets{gap:12px}
+    .gradient-preset{padding:12px;border-radius:1px}
+    .gradient-swatch{height:32px;margin-bottom:8px;border-radius:0}
+    .gradient-preset small{font-size:10.5px}
+    .outline-size{margin-top:12px;padding:12px;border-radius:0}
+    .outline-size-head{margin-bottom:12px;font-size:12px}
+    .outline-size-head strong{font-size:13.5px}
+    .outline-size-limits{justify-content:space-between;margin-top:8px;font-size:10.5px}
+    .outline-size-limits>span:first-child,.outline-size-limits>span:last-child{display:block}
+    .calculated-curvature{margin-top:16px;padding:16px;border:1px solid #afbad4;background:#f6f8fd}
+    .calculated-curvature span{color:#545a63;font-size:13.5px;font-weight:700}
+    .calculated-curvature strong{color:#354f91;font-size:16.5px;font-weight:700}
+    .target-kappa-head{margin-bottom:8px;color:#545a63;font-size:13.5px}
+    .target-kappa-value{gap:8px;color:#202226;font-size:12px}
+    .target-kappa-value input{width:76px;height:32px;padding:0 8px;border:1px solid #c8cdd6;border-radius:1px;font-size:13.5px}
+    .direction-control{margin-top:12px;gap:12px}
+    .direction-control>span{color:#545a63;font-size:13.5px;font-weight:700}
+    #actualCurvatureControl .target-kappa-head>span,#fiberDirectionControl .range label>span{color:#545a63;font-size:13.5px;font-weight:700}
+    .direction-tabs{width:160px;padding:4px;border-radius:2px;background:#eceef2}
+    .direction-tabs button{height:36px;border-radius:1px;font-size:12px}
+    .direction-tabs button.active{box-shadow:inset 0 -2px 0 #6379b7}
+    .fit-output{gap:8px;margin-top:12px;padding:12px;border:1px solid #c8ced9;border-radius:0;background:#fafbfc}
+    .fit-output small{color:#747980;font-size:10.5px}
+    .fit-output strong{font-size:12px}
+    .fit-output-note{padding-top:8px;border-top:1px solid #e1e4ea;font-size:10.5px}
+    .axis-hint{margin-top:12px;padding:8px 12px;border:1px solid #c8ced9;border-radius:1px;background:#fafbfc;color:#626a78;font-size:10.5px;line-height:1.35}
+    .exports{gap:12px}
+    .exports button{min-height:68px;padding:12px;border:1px solid #ccd1d9;border-radius:1px;background:#fafbfc}
+    .exports button:hover{border-color:#7187c2;background:#fff}
+    .exports b{color:#6379b7;font-size:22.5px}
+    .exports strong{font-size:13.5px}
+    .exports small{font-size:10.5px}
+    .workflow-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:12px;padding:4px;border:1px solid #c8ced9;border-radius:2px;background:#eceef2}
+    .workflow-switch button{min-height:44px;padding:8px 6px;border:0;border-radius:1px;background:transparent;color:#60656d;font-size:12px;font-weight:600;line-height:1.25;cursor:pointer}
+    .workflow-switch button.active{background:#fff;box-shadow:inset 0 -2px 0 #6379b7;color:#202226}
+    .custom-import-control{margin-bottom:0}
+    .custom-import-button{width:100%;min-height:68px;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #ccd1d9;border-radius:1px;background:#fafbfc;text-align:left;cursor:pointer}
+    .custom-import-button:hover{border-color:#7187c2;background:#fff}
+    .custom-import-icon{width:28px;height:28px;display:grid;place-items:center;border:1px solid #c8ced9;background:#fff;color:#6379b7;font-size:18px;font-weight:700}
+    .custom-import-button strong,.custom-import-button small{display:block}
+    .custom-import-button strong{font-size:13.5px;font-weight:700}
+    .custom-import-button small{margin-top:4px;color:#747980;font-size:10.5px;line-height:1.35}
+    .import-size{margin-top:12px;padding:12px;border:0;border-radius:8px;background:#f3f4f6}
+    .import-size .outline-size-head{margin-bottom:8px}
+    .import-size .outline-size-limits{margin-top:8px}
+    .section[hidden],.material-standard[hidden],.custom-import-control[hidden]{display:none!important}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #6379b7;outline-offset:2px}
+    @media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 360px}.pattern-view{gap:12px;padding:16px 12px 40px}.print-readout{padding:8px}.part-color-row{grid-template-columns:24px minmax(0,1fr)}.part-color-swatch{width:24px;height:24px}}
+    @media(max-width:820px){html,body{overflow:auto}.app,.layout{height:auto;min-height:100vh}.layout{display:block}.workspace{height:900px;grid-template-rows:540px 360px}.pattern-view{grid-template-columns:minmax(80px,1fr) minmax(90px,40%);gap:8px;padding:12px 8px 32px}.print-readout{padding:8px}.controls{border-left:0;border-top:1px solid #aeb6c4}.scroll{height:auto}}
     .humidity-groups{display:grid;gap:var(--space-3)}.humidity-group{min-width:0}.humidity-group-title{margin:0 0 var(--space-2);color:#545a63;font-size:12px;font-weight:700;line-height:1.3}.humidity-preset .humidity-icon>*{fill:none;stroke:#25282d;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.humidity-preset-name{display:block;max-width:100%;text-align:center;line-height:1.15;overflow-wrap:anywhere}.humidity-preset.selected .humidity-preset-name{color:#354f91}.humidity-simulation{margin-top:var(--space-3);padding:var(--space-3);border:1px solid #c8ced9;background:#fafbfc}.humidity-simulation-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-2)}.humidity-simulation-head span{min-width:0;overflow:hidden;color:#545a63;font-size:12px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}.humidity-simulation-head strong{flex:none;color:#202226;font-size:13.5px;font-weight:700}.humidity-progress{height:4px;margin-top:var(--space-2);overflow:hidden;background:#e2e5eb}.humidity-progress>i{display:block;width:0;height:100%;background:#6379b7}.humidity-simulation-status{display:block;margin-top:var(--space-2);color:#747980;font-size:10.5px;line-height:1.35}
     #materialStandard [hidden]{display:none!important}
     #colorEditor:has([data-bitmap-face]){display:block}
+
+    /* Legacy visual hierarchy reference applied to the current interface.
+       Content, component order, and interaction behavior remain unchanged. */
+    body{background:var(--paper);color:var(--ink);letter-spacing:normal}
+    .layout{grid-template-columns:minmax(0,1fr) 400px;background:var(--ui-page)}
+    .workspace{grid-template-rows:minmax(0,66fr) minmax(220px,34fr);gap:1px;background:var(--ui-border)}
+    .three-panel,.pattern-views{border:0;background:var(--ui-page)}
+    .scene-meta{top:16px;left:18px;right:18px;align-items:center;gap:7px;color:var(--ui-muted);font-size:10px;font-weight:600;line-height:1.3;letter-spacing:normal}
+    .scene-meta-values{display:flex;gap:7px}
+    .scene-meta-values span,.scene-meta>#sizeStatus{
+      width:auto;margin:0;padding:6px 9px;border:1px solid var(--ui-border);border-radius:0;
+      background:transparent;box-shadow:none;color:var(--ui-muted);
+      font-size:10px;font-weight:600;line-height:1.3;letter-spacing:normal
+    }
+    .scene-meta-values span:last-child{font-size:11.5px;font-weight:600}
+    .scene-meta>#sizeStatus{margin-left:auto;color:var(--ui-muted)}
+    .gesture{left:18px;bottom:16px;padding:6px 9px;border:1px solid var(--ui-border);border-radius:2px;background:#fffffff0;color:var(--ui-muted);font-size:11px}
+    .pattern-view{grid-template-columns:minmax(110px,1fr) minmax(112px,150px);gap:12px;padding:16px 18px;border-right:1px solid var(--line)}
+    .pattern-view>strong{display:none}
+    .print-readout{max-width:150px;padding:0;border:0;background:transparent;box-shadow:none}
+    .print-readout>span{color:var(--ui-secondary);font-size:11px;font-weight:600;letter-spacing:normal}
+    .part-color-list{gap:4px;margin-top:7px}
+    .part-color-row{grid-template-columns:20px minmax(0,1fr);gap:6px;padding-top:4px;border-color:#eceef2}
+    .part-color-swatch{width:20px;height:20px;border-radius:4px}
+    .part-color-copy strong{color:var(--ui-ink);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .part-color-copy small{margin-top:1px;font-size:11px;color:var(--ui-muted)}
+    .part-color-copy small:nth-of-type(n+2){display:none}
+
+    .controls{border-left:1px solid var(--ui-border);background:var(--ui-panel)}
+    .side-brand{height:56px;padding:0 18px;border:0;border-bottom:1px solid var(--ui-border);background:var(--ui-panel)}
+    .side-brand strong{color:var(--ui-ink);font-size:22px;font-weight:700;letter-spacing:normal}
+    .side-brand span{margin-top:1px;color:var(--ui-muted);font-size:11px}
+    .side-brand small{padding:4px 7px;border:1px solid var(--ui-border);border-radius:2px;color:var(--ui-muted);font-size:10px;letter-spacing:normal}
+    .scroll{height:calc(100vh - 56px);padding:10px;scrollbar-color:var(--ui-border) transparent}
+    .section{margin:0 0 10px;padding:13px;border:1px solid var(--ui-border);border-radius:0;background:var(--ui-surface);box-shadow:none}
+    .section>.title{margin:0 0 11px;padding:0;border:0;background:transparent;gap:8px}
+    .title>span{width:20px;height:20px;border-radius:2px;background:var(--ui-accent);color:#fff;font-size:10px;font-weight:600}
+    .title h2{color:var(--ui-ink);font-size:16px;font-weight:700;line-height:1.3;letter-spacing:normal}
+    .title p{color:var(--ui-muted);font-size:11px}
+    .outline-grid,.pattern-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .card{border:1px solid var(--ui-border);border-radius:2px;background:var(--ui-control);transition:border-color .15s,background .15s,box-shadow .15s}
+    .card:hover{border-color:var(--ui-accent);background:var(--ui-surface);transform:none}
+    .card.selected{border-color:var(--ui-accent);background:var(--ui-selected);box-shadow:none}
+    .outline-card,.pattern-card{min-height:76px;padding:7px 3px 8px;gap:5px}
+    .outline-card strong,.pattern-card strong{color:var(--ui-ink);font-size:13px;font-weight:600;line-height:1.25}
+    .outline-card small,.pattern-card small{color:var(--ui-muted);font-size:11px}
+    .outline-thumb,.pattern-thumb{width:42px;height:32px}
+    .pattern-thumb{border-color:var(--ui-border);border-radius:2px;background:var(--ui-surface)}
+    .outline-size{margin-top:8px;padding:8px 9px;border:0;border-radius:2px;background:var(--ui-control)}
+    .outline-size-head{margin-bottom:7px;color:var(--ui-secondary);font-size:11px;font-weight:600}
+    .outline-size-head strong{color:var(--ui-ink);font-size:13px}
+    .outline-size-limits{margin-top:5px;color:var(--ui-muted);font-size:11px}
+    input[type=range]{height:3px;background:#e2e5eb}
+    input[type=range]::-webkit-slider-thumb{width:13px;height:13px;border-width:3px}
+    .field-label{margin-bottom:5px;color:var(--ui-secondary);font-size:13px;font-weight:600;text-transform:none;letter-spacing:normal}
+    .select{height:34px;padding:0 9px;border:1px solid var(--ui-border);border-radius:2px;background:var(--ui-surface);color:var(--ui-ink);font-size:13px}
+    .tabs{padding:3px;border-radius:2px;background:var(--ui-panel);gap:2px}
+    .tabs button{border-radius:2px;color:var(--ui-muted);font-size:13px}
+    .tabs button.active{border-radius:2px;background:var(--ui-surface);color:var(--ui-ink);box-shadow:inset 0 -2px 0 var(--ui-accent)}
+    .mode-tabs{margin-top:8px;gap:4px}
+    .mode-tabs button{min-height:32px;padding:5px 3px;border-radius:2px;font-size:13px}
+    .color-editor{margin-top:8px;gap:7px}
+    .inline-color-picker{padding:9px;border:1px solid var(--ui-border);border-radius:2px;background:var(--ui-surface)}
+    .color-plane{height:104px;border-radius:2px;border-color:var(--ui-border)}
+    .color-hue{height:12px;margin-top:7px;border-radius:2px;border-color:var(--ui-border)}
+    .cmyk-input-grid{gap:4px}
+    .cmyk-input{gap:3px;padding:4px;border-color:var(--ui-border);border-radius:2px;background:var(--ui-control);color:var(--ui-secondary)}
+    .cmyk-input small{font-size:11px}
+    .cmyk-input input{height:25px;border:0;background:transparent;color:var(--ui-ink);font-size:13px}
+    .gradient-presets{gap:6px}
+    .gradient-preset{padding:6px;border-radius:2px;background:var(--ui-control)}
+    .gradient-swatch{height:24px;margin-bottom:4px;border-radius:2px}
+    .gradient-preset small{color:var(--ui-muted);font-size:11px}
+    .range{margin-top:10px}
+    .range label{margin-bottom:6px;color:var(--ui-secondary);font-size:13px}
+    .range strong{color:var(--ui-ink);font-size:13px;font-weight:600}
+    .calculated-curvature{margin-top:10px;padding:0;border:0;background:transparent}
+    .calculated-curvature span{color:var(--ui-secondary);font-size:13px;font-weight:600}
+    .calculated-curvature strong{color:var(--ui-ink);font-size:13px;font-weight:600}
+    .axis-hint{margin-top:10px;padding:6px 8px;border:0;border-radius:2px;background:var(--ui-control);color:var(--ui-muted);font-size:11px;line-height:1.35;text-align:center}
+    .target-kappa-head{font-size:13px;color:var(--ui-secondary)}
+    .target-kappa-value{gap:4px;color:var(--ui-ink);font-size:13px}
+    .target-kappa-value input{width:68px;height:27px;padding:0 6px;border-color:var(--ui-border);border-radius:2px;background:var(--ui-surface);color:var(--ui-ink);font-size:13px;font-weight:600}
+    .direction-control{gap:10px;margin-top:10px}
+    .direction-control>span{color:var(--ui-secondary);font-size:13px;font-weight:400}
+    #actualCurvatureControl .target-kappa-head>span,#fiberDirectionControl .range label>span{color:var(--ui-secondary);font-size:13px;font-weight:400}
+    .direction-tabs{width:142px;padding:3px;border-radius:2px;background:var(--ui-panel)}
+    .direction-tabs button{height:27px;border-radius:2px;color:var(--ui-muted);font-size:13px}
+    .direction-tabs button.active{background:var(--ui-surface);color:var(--ui-ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ui-accent)}
+    .fit-output{gap:4px;margin-top:10px;padding:7px;border:1px solid var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .fit-output small{color:var(--ui-muted);font-size:11px}
+    .fit-output strong{color:var(--ui-ink);font-size:13px;font-weight:600}
+    .fit-output-note{padding-top:5px;border-color:var(--ui-border);color:var(--ui-muted);font-size:11px}
+    .exports{gap:7px}
+    .exports button{min-height:50px;padding:8px 9px;border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .exports button:hover{border-color:var(--ui-accent);background:var(--ui-surface)}
+    .exports b{width:20px;color:var(--ui-accent);font-size:18px;text-align:center}
+    .exports strong{color:var(--ui-ink);font-size:13px;font-weight:600}
+    .exports small{margin-top:1px;color:var(--ui-muted);font-size:11px}
+    .workflow-switch{border-color:var(--ui-border);border-radius:2px;background:var(--ui-panel)}
+    .workflow-switch button{min-height:36px;border-radius:2px;color:var(--ui-muted);font-size:13px}
+    .workflow-switch button.active{border-radius:2px;background:var(--ui-surface);box-shadow:inset 0 -2px 0 var(--ui-accent);color:var(--ui-ink)}
+    .custom-import-button{min-height:50px;padding:8px 9px;border-color:var(--ui-border);border-radius:2px;background:var(--ui-control);color:var(--ui-ink)}
+    .custom-import-button strong{font-size:13px;font-weight:600}
+    .custom-import-button small{font-size:11px}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+    @media(max-width:1100px){
+      .layout{grid-template-columns:minmax(0,1fr) 360px}
+      .outline-grid,.pattern-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .pattern-view{grid-template-columns:minmax(90px,1fr) 120px;padding:12px}
+    }
+    @media(max-width:820px){
+      .workspace{height:820px;grid-template-rows:540px 280px}
+      .outline-grid,.pattern-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .controls{border-left:0;border-top:1px solid #e0e3e8}
+      .scroll{height:auto}
+    }
+    .workspace.custom-empty-mode{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,66fr) minmax(220px,34fr);gap:1px;background:#e0e3e8}
+    .workspace.custom-empty-mode>.three-panel{display:block;min-height:0;border:0;background:#fff}
+    .workspace.custom-empty-mode>.pattern-views{display:grid;min-height:0;grid-template-columns:1fr 1fr;gap:1px;background:#e0e3e8}
+    .workspace.custom-empty-mode .pattern-view{display:flex;min-width:0;border:0;background:#fff}
+    .workspace.custom-empty-mode .stage canvas,.workspace.custom-empty-mode .offline,.workspace.custom-empty-mode .gesture,
+    .workspace.custom-empty-mode .pattern-view canvas,.workspace.custom-empty-mode .print-readout{visibility:hidden}
+    .workspace.custom-empty-mode .scene-meta{visibility:visible}
+    .workspace.custom-empty-mode .scene-meta>#sizeStatus{visibility:hidden}
+    .workspace.custom-empty-mode .pattern-view>strong{display:block;visibility:visible}
+    .section#materialSection>#curvatureSection{margin:16px 0 0;padding:16px 0 0;border:0;border-top:1px solid #c3c9d4;border-radius:0;background:transparent;box-shadow:none}
+    .section#materialSection>#curvatureSection>.title{margin:0 0 16px;padding:0;border:0;background:transparent}
+    .section#materialSection>#curvatureSection .section-number{display:none}
+    .material-color-heading{width:100%;display:flex;align-items:center;justify-content:space-between;margin:0 0 16px;padding:0;border:0;background:transparent;color:inherit;text-align:left;font:inherit}
+    .section#materialSection>#curvatureSection>.title h2.material-subsection-label,.material-color-heading .material-subsection-label{margin:0;color:#545a63;font-size:12px;font-weight:700;line-height:1.3;letter-spacing:normal}
+    .material-color-heading.is-collapsible{cursor:pointer}
+    .material-color-heading .accordion-chevron{width:8px;height:8px;margin-right:4px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .16s ease}
+    .material-color-heading[aria-expanded="true"] .accordion-chevron{transform:rotate(225deg)}
+    .material-color-content[hidden]{display:none!important}
+
+    /* Visual-only normalization for components not covered by the shared rules above. */
+    .layer{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .layer-name strong{color:var(--ui-ink);font-size:13px;font-weight:600;line-height:1.25}
+    .layer-name small{color:var(--ui-muted);font-size:10px;font-weight:400;line-height:1.35}
+    .semantic-count{color:var(--ui-accent);font-size:11px;font-weight:600}
+    .material-readout article{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .material-readout span,.material-readout small{color:var(--ui-muted);font-size:10px;font-weight:400;line-height:1.35}
+    .material-readout strong{color:var(--ui-ink);font-size:13px;font-weight:600;line-height:1.3}
+    .calculated-curvature span,#actualCurvatureControl .target-kappa-head>span{color:var(--ui-secondary);font-size:13px;font-weight:400;line-height:1.3}
+    .calculated-curvature strong,.target-kappa-value{color:var(--ui-ink);font-size:13px;font-weight:600;line-height:1.3}
+    .axis-hint{background:var(--ui-control);color:var(--ui-muted)}
+    .humidity-group-title,.section#materialSection>#curvatureSection>.title h2.material-subsection-label,.material-color-heading .material-subsection-label{color:var(--ui-secondary);font-size:12px;font-weight:700;line-height:1.3;letter-spacing:normal}
+    .humidity-preset-name{color:var(--ui-ink);font-size:11px;font-weight:600;line-height:1.25}
+    .humidity-preset.selected .humidity-preset-name{color:var(--ui-accent)}
+    .humidity-simulation{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .humidity-simulation-head span{color:var(--ui-secondary);font-size:12px;font-weight:600;line-height:1.3}
+    .humidity-simulation-head strong{color:var(--ui-ink);font-size:13px;font-weight:600;line-height:1.3}
+    .humidity-progress{background:var(--ui-border)}
+    .humidity-progress>i{background:var(--ui-accent)}
+    .humidity-simulation-status{color:var(--ui-muted);font-size:10px;line-height:1.35}
+    .outline-size{background:var(--ui-control)}
+    .outline-size-head{color:var(--ui-secondary);font-size:11px;font-weight:600}
+    .outline-size-head strong{color:var(--ui-ink);font-size:13px;font-weight:600}
+    .outline-size-limits{color:var(--ui-muted);font-size:10px}
+    .target-color-trigger{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .target-color-trigger:hover,.target-color-trigger[aria-expanded=true]{border-color:var(--ui-accent);background:var(--ui-selected)}
+    .target-color-trigger small{color:var(--ui-muted);font-size:10px;font-weight:400}
+    .target-color-trigger strong{color:var(--ui-ink);font-size:13px;font-weight:600}
+    .target-color-chevron{color:var(--ui-secondary)}
+    .color-popover,.inline-color-picker{border-color:var(--ui-border);border-radius:2px;background:var(--ui-surface);box-shadow:0 6px 18px #2022261a}
+    .color-popover-label,.inline-color-current{color:var(--ui-muted);font-size:10px}
+    .color-popover-label strong,.inline-color-current strong{color:var(--ui-ink);font-size:12px;font-weight:600}
+    .cmyk-input{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .cmyk-input small{color:var(--ui-secondary);font-size:10px;font-weight:600}
+    .cmyk-input input{border-color:var(--ui-border);background:var(--ui-surface);color:var(--ui-ink);font-size:13px}
+    .color-popover-done{border-color:var(--ui-accent);border-radius:2px;background:var(--ui-accent);font-size:13px;font-weight:600}
+    .gradient-preset{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .gradient-preset:hover,.gradient-preset.selected{border-color:var(--ui-accent)}
+    .gradient-preset small{color:var(--ui-muted);font-size:10px;line-height:1.35}
+    .print-readout{border-color:var(--ui-border);border-radius:2px;background:#fffffff2;box-shadow:0 2px 8px #20222614}
+    .print-readout>span{color:var(--ui-secondary);font-size:10px;font-weight:600;letter-spacing:normal}
+    .part-color-row{border-color:var(--ui-border)}
+    .part-color-copy strong{color:var(--ui-ink);font-size:12px;font-weight:600;line-height:1.25}
+    .part-color-copy small{color:var(--ui-muted);font-size:10px;line-height:1.35}
+    .outline-size,.fit-output,.axis-hint,.humidity-simulation,.target-color-trigger,.gradient-preset,.cmyk-input,.layer,.material-readout article{box-shadow:none}
+    .fit-output{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .fit-output small,.fit-output-note{color:var(--ui-muted);font-size:10px}
+    .fit-output strong{color:var(--ui-ink);font-size:13px;font-weight:600}
+    .color-end,.zero{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control);color:var(--ui-secondary)}
+    .tabs{background:var(--ui-panel)}
+    .tabs button{color:var(--ui-muted);font-size:13px}
+    .tabs button.active{background:var(--ui-surface);color:var(--ui-ink);box-shadow:inset 0 -2px 0 var(--ui-accent)}
+    .round{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control);color:var(--ui-secondary)}
+    .round.primary{background:var(--ui-accent);color:#fff}
+    .metrics article{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .metrics strong{color:var(--ui-ink);font-size:13px;font-weight:600}
+    .metrics span,.metrics small{color:var(--ui-muted);font-size:10px}
+    .note{border-radius:2px;background:var(--ui-control);color:var(--ui-muted)}
+    .note strong{color:var(--ui-secondary)}
+    .pattern-view{border-color:var(--ui-border)}
+    .pattern-view>strong{color:var(--ui-secondary);font-size:13px;font-weight:600}
+    .scene-meta,.scene-meta-values span,.scene-meta>#sizeStatus{color:var(--ui-muted)}
+    .gesture,.offline{border-color:var(--ui-border);border-radius:2px;background:#fffffff2;color:var(--ui-muted);font-size:11px}
+    .outline-thumb>*{stroke:#343942}
+    .pattern-thumb{border-color:var(--ui-border);border-radius:2px;background:var(--ui-control)}
+    .pattern-thumb .frame,.pattern-thumb .motif{stroke:#343942}
+    .pattern-thumb .empty-mark,.pattern-thumb .crease-guide{stroke:var(--ui-muted)}
+    .toast{border-radius:2px;background:var(--ui-ink);font-size:13px}
+    .offline{color:var(--ui-secondary)}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--ui-accent)}
+
+    /* Final design-system normalization: visual properties only. */
+    :root{
+      --font-ui:Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+      --color-text:#191b20;--color-text-secondary:#545a63;--color-text-muted:#777d88;--color-text-subtle:#9499a3;
+      --color-canvas:#f6f7f9;--color-panel:#f2f3f6;--color-surface:#fff;--color-control:#f8f9fb;
+      --color-selected:#f5f6ff;--color-border:#e3e6eb;--color-border-strong:#d1d5de;
+      --color-accent:#5b66e8;--color-accent-soft:#eef0ff;--color-accent-border:#c9ceff;--color-on-accent:#fff;
+      --ui-ink:var(--color-text);--ui-secondary:var(--color-text-secondary);--ui-muted:var(--color-text-muted);
+      --ui-page:var(--color-canvas);--ui-panel:var(--color-panel);--ui-surface:var(--color-surface);
+      --ui-control:var(--color-control);--ui-border:var(--color-border);--ui-accent:var(--color-accent);
+      --ui-accent-soft:var(--color-accent-soft);--ui-selected:var(--color-selected);
+      --ink:var(--ui-ink);--muted:var(--ui-muted);--line:var(--ui-border);--paper:var(--ui-page);
+      --panel:var(--ui-panel);--accent:var(--ui-accent);--accent-soft:var(--ui-accent-soft);
+      --control-surface:var(--ui-control);--selected-surface:var(--ui-selected)
+    }
+    body{background:var(--color-canvas);color:var(--color-text)}
+    .layout{background:var(--color-canvas)}
+    .workspace{background:var(--color-border)}
+    .three-panel,.pattern-views,.workspace.custom-empty-mode>.three-panel,.workspace.custom-empty-mode>.pattern-views,
+    .workspace.custom-empty-mode .pattern-view{background:var(--color-surface)}
+    .controls,.side-brand{background:var(--color-panel)}
+    .controls{border-color:var(--color-border)}
+    .scroll{padding:var(--space-3);scrollbar-color:var(--color-border) transparent}
+    .outline-grid,.pattern-list{gap:var(--space-2)}
+    .range{margin-top:var(--space-4)}
+    .color-editor{margin-top:var(--space-2);gap:var(--space-2)}
+    .exports{gap:var(--space-2)}
+    .workspace.custom-empty-mode{background:var(--color-border)}
+    .section{
+      margin-bottom:var(--space-3);padding:var(--space-4);border:1px solid var(--color-border);
+      border-radius:10px;background:var(--color-surface);box-shadow:0 1px 2px #191b2008
+    }
+    .section>.title{margin:0 0 var(--space-3);padding:0;gap:var(--space-2);border:0;background:transparent}
+    #materialSection>.title{margin-bottom:18px}
+    .title>span{width:20px;height:20px;flex:none;border-radius:6px;background:var(--color-text);color:var(--color-on-accent);font-size:10px;font-weight:700}
+    .title h2{color:var(--color-text);font-size:14px;font-weight:700;line-height:1.25;letter-spacing:normal}
+    .section>.title h2:not(.material-subsection-label){font-size:16.8px}
+    .title p{color:var(--color-text-muted);font-size:12px;line-height:1.4}
+
+    .card,.layer,.material-readout article,.metrics article,.fit-output,.humidity-simulation,
+    .outline-size,.axis-hint,.note,.print-readout,.custom-import-button,.exports button{
+      border-color:var(--color-border);border-radius:8px;box-shadow:none
+    }
+    .card{background:var(--color-control);transition:border-color .15s,background .15s,box-shadow .15s}
+    .card:hover,.exports button:hover,.custom-import-button:hover{border-color:var(--color-accent-border);background:var(--color-surface);transform:none}
+    .card.selected,.gradient-preset.selected{border-color:var(--color-accent);background:var(--color-selected);box-shadow:inset 0 0 0 1px var(--color-accent-border)}
+    .pattern-card.selected>i{background:var(--color-accent);box-shadow:0 0 0 2px var(--color-accent)}
+    .outline-card strong,.pattern-card strong,.layer-name strong,.material-readout strong,
+    .exports strong,.custom-import-button strong{color:var(--color-text);font-size:12px;font-weight:600;line-height:1.4}
+    .outline-card small,.pattern-card small,.layer-name small,.material-readout span,.material-readout small,
+    .exports small,.custom-import-button small{color:var(--color-text-muted);font-size:10px;font-weight:400;line-height:1.4}
+    .field-label,.range label,.target-kappa-head,.direction-control>span,
+    #actualCurvatureControl .target-kappa-head>span,#fiberDirectionControl .range label>span,
+    .calculated-curvature span{color:var(--color-text-secondary);font-size:12px;font-weight:600;line-height:1.4}
+    .select,.target-kappa-value input,.cmyk-input input,.color-popover-done{
+      border:1px solid var(--color-border-strong);border-radius:6px;background:var(--color-surface);color:var(--color-text)
+    }
+    .select{height:36px;font-size:14px}
+    #region{margin-bottom:var(--space-3)}
+    .target-kappa-value input,.cmyk-input input{font-size:14px}
+    .target-kappa-value,.range strong,.calculated-curvature strong,.fit-output strong,
+    .humidity-simulation-head strong,.target-color-trigger strong{color:var(--color-text);font-size:16px;font-weight:600;line-height:1.3}
+    .target-kappa-head{font-size:12px}
+    .outline-size-head,.humidity-simulation-head span,.humidity-group-title,.print-readout>span,
+    .color-popover-label,.inline-color-current{color:var(--color-text-secondary);font-size:12px;font-weight:600;line-height:1.3}
+    .outline-size-head strong{color:var(--color-text);font-size:14px;font-weight:600}
+    .outline-size-limits,.humidity-simulation-status,.fit-output small,.fit-output-note,
+    .target-color-trigger small,.gradient-preset small,.color-popover-label strong,.inline-color-current strong,
+    .cmyk-input small{color:var(--color-text-muted);font-size:10px;font-weight:400;line-height:1.4}
+    .humidity-simulation,.fit-output,.outline-size,.axis-hint,.note,.metrics article,.material-readout article{background:var(--color-control)}
+    .calculated-curvature{border-color:var(--color-accent-border);border-radius:8px;background:var(--color-accent-soft)}
+    .calculated-curvature strong,.semantic-count,.exports b,.target-color-chevron{color:var(--color-accent)}
+
+    .tabs,.workflow-switch,.direction-tabs{border-radius:8px;background:var(--color-panel)}
+    .tabs button,.workflow-switch button,.direction-tabs button,.mode-tabs button{
+      border-radius:6px;color:var(--color-text-secondary);font-size:12px;font-weight:600;line-height:1.25
+    }
+    .tabs button.active,.workflow-switch button.active,.direction-tabs button.active{
+      border-radius:6px;background:var(--color-surface);color:var(--color-text);box-shadow:none
+    }
+    .mode-tabs button{border:1px solid var(--color-border);background:var(--color-control)}
+    .mode-tabs button.active{border-color:var(--color-accent);background:var(--color-selected);color:var(--color-accent)}
+    .custom-import-icon{border-color:var(--color-border);border-radius:6px;background:var(--color-accent-soft);color:var(--color-accent)}
+    .target-color-trigger{border-color:var(--color-border-strong);border-radius:6px;background:var(--color-control)}
+    .target-color-trigger:hover,.target-color-trigger[aria-expanded=true]{border-color:var(--color-accent);background:var(--color-selected)}
+    .color-popover,.inline-color-picker{border-color:var(--color-border);border-radius:8px;background:var(--color-surface);box-shadow:0 4px 12px #191b2014}
+    .color-plane,.color-hue,.pattern-thumb,.gradient-swatch{border-radius:6px}
+    .cmyk-input{border-color:var(--color-border);border-radius:6px;background:var(--color-control)}
+    .gradient-preset{border-color:var(--color-border);border-radius:8px;background:var(--color-control)}
+    .round{border-color:var(--color-border-strong);border-radius:6px;background:var(--color-control);color:var(--color-text-secondary)}
+    .round.primary,.color-popover-done{border-color:var(--color-accent);background:var(--color-accent);color:var(--color-on-accent)}
+    .color-popover-done{font-size:12px;font-weight:600}
+    .round.primary:hover,.color-popover-done:hover{background:#4f59d4}
+    input[type=range]{background:var(--color-border);accent-color:var(--color-accent)}
+    input[type=range]::-webkit-slider-thumb{border-color:var(--color-accent)}
+    .humidity-progress{background:var(--color-border)}
+    .humidity-progress>i{background:var(--color-accent)}
+    .scene-meta,.scene-meta-values span,.scene-meta>#sizeStatus,.gesture,.offline{color:var(--color-text-muted)}
+    .scene-meta-values span,.scene-meta>#sizeStatus,.gesture,.offline{border-color:var(--color-border)}
+    .gesture,.offline{border-radius:6px}
+    .part-color-row{border-color:var(--color-border)}
+    .part-color-copy strong{color:var(--color-text);font-size:12px;font-weight:600}
+    .part-color-copy small{color:var(--color-text-muted);font-size:10px}
+    .toast{border-radius:8px;background:var(--color-text);font-size:14px}
+    .side-brand strong{color:var(--color-text);font-size:18px;font-weight:700;letter-spacing:normal}
+    .side-brand span{color:var(--color-text-muted);font-size:12px}
+    .side-brand small{border-color:var(--color-border);border-radius:6px;color:var(--color-text-muted);font-size:10px}
+    .section#materialSection>#curvatureSection{border-top-color:var(--color-border)}
+    .direction-tabs button.active,
+    .section#materialSection>#curvatureSection>.title h2.material-subsection-label,
+    .material-color-heading .material-subsection-label{
+      color:var(--color-text);font-family:var(--font-ui);font-size:12px;font-style:normal;
+      font-weight:600;line-height:1.25;letter-spacing:normal;text-transform:none;text-decoration:none
+    }
+    .material-color-heading .accordion-chevron{color:var(--color-text-secondary)}
+    button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
   </style>
 </head>
 <body>
@@ -295,7 +726,7 @@
        APPLICATION SHELL
        The page uses a two-column desktop layout:
        - left: interactive 3D workspace + front/back print previews
-       - right: five-step design/manufacturing control panel
+       - right: mode-aware design/manufacturing control panel
        ====================================================================== -->
   <main class="app">
     <section class="layout">
@@ -327,18 +758,22 @@
         </section>
       </section>
       <!-- RIGHT CONTROL PANEL
-           Step 01: outline; Step 02: pattern; Step 03: material;
-           Step 04: design-space humidity simulation; Step 05: export. -->
+          Library: Outline → Pattern → Fiber Direction → Material → Curvature → Design Space → Export.
+          Custom: 00 Import → Fiber Direction → Material Design → Curvature → Design Space → Export. -->
       <aside class="controls">
-        <header class="side-brand"><div><strong>MilliHygro</strong><span>Curvature → Print</span></div><small>04</small></header>
+        <header class="side-brand"><div><strong>MilliHygro</strong></div></header>
         <div class="scroll">
-          <section class="section" id="outlineSection"><div class="title"><span>01</span><div><h2>Outline</h2></div></div><div class="outline-grid" id="outlines"></div><div id="outlineSizeControl"></div></section>
+          <div class="workflow-switch" role="group" aria-label="Design input mode"><button type="button" data-workflow="library" aria-pressed="true">Use the Structural library</button><button type="button" data-workflow="custom" aria-pressed="false">Custom Import</button></div>
+          <section class="section" id="importSection" hidden><div class="title"><span class="section-number">00</span><div><h2>Import</h2></div></div><div class="custom-import-control" id="customImportControl"><button class="custom-import-button" id="customImportButton" type="button"><span class="custom-import-icon" aria-hidden="true">↑</span><span><strong>Import SVG</strong><small id="customImportHint"></small></span></button></div></section>
           <input id="svgUpload" type="file" accept=".svg,image/svg+xml" aria-label="Upload layered SVG" hidden><input id="linkedPngFiles" type="file" accept=".png,image/png" multiple aria-label="Select linked PNG files" hidden>
-          <section class="section" id="patternSection"><div class="title"><span>02</span><div><h2>Pattern</h2></div></div><div class="pattern-list" id="patterns"></div><div class="pattern-skip" id="patternSkip" hidden><strong>None</strong></div></section>
+          <section class="section" id="fiberDirectionSection"><div class="title"><span class="section-number">03</span><div><h2>Global Material Tuning</h2></div></div><div id="fiberDirectionControl"></div><div class="axis-hint">Constrained surface · 0 ≤ |ΔC| ≤ Csum</div><div id="fiberSizeControl"></div></section>
+          <section class="section" id="outlineSection"><div class="title"><span class="section-number">02</span><div><h2>Outline</h2></div></div><div class="outline-grid" id="outlines"></div></section>
+          <section class="section" id="patternSection"><div class="title"><span class="section-number">03</span><div><h2>Pattern</h2></div></div><div class="pattern-list" id="patterns"></div><div class="pattern-skip" id="patternSkip" hidden><strong>None</strong></div></section>
           <div id="layers" hidden></div>
-          <section class="section" id="materialSection"><div class="title"><span>03</span><div><h2>Material</h2></div></div><div class="material-standard" id="materialStandard"><label class="field-label">Region</label><select class="select" id="region"></select><div class="tabs mode-tabs"><button data-mode="solid">Solid</button><button data-mode="gradient">Gradient</button><button data-mode="concentration">Density</button></div><div class="color-editor" id="colorEditor"></div><div id="gradientRange"></div><div class="calculated-curvature"><div><span>|κ| range</span><strong id="maxCurvatureText">0.000 mm⁻¹</strong></div></div><div id="actualCurvatureControl"></div><div id="bendDirectionControl"></div><div id="fitOutput"></div></div><div id="fiberDirectionControl"></div><div class="axis-hint" id="caseHint">Constrained surface · 0 ≤ |ΔC| ≤ Csum</div></section>
-          <section class="section" id="designSpaceSection"><div class="title"><span>04</span><div><h2>Design Space</h2></div></div><div id="humidityPresets"></div><div class="humidity-simulation" aria-live="off"><div class="humidity-simulation-head"><span id="humidityEnvironmentName">Dry indoor</span><strong id="humidityText">35% RH</strong></div><div class="humidity-progress" aria-hidden="true"><i id="humidityProgressBar"></i></div><small class="humidity-simulation-status" id="humiditySimulationStatus" aria-live="polite">Select an environment to start a 2 s simulation.</small></div></section>
-          <section class="section"><div class="title"><span>05</span><div><h2>Export</h2></div></div><div class="exports"><button data-export="print"><b>↓</b><span><strong>Print</strong><small>A4 · front/back</small></span></button><button data-export="cut"><b>⌁</b><span><strong>Cut path</strong><small>DXF · mm</small></span></button></div></section>
+          <section class="section" id="materialSection"><div class="title"><span class="section-number">04</span><div><h2 id="materialTitle">Configure Regional Parameters</h2></div></div><div class="material-standard" id="materialStandard"><select class="select" id="region" aria-label="Color region"></select><div id="materialColorHeading"></div><div class="material-color-content" id="materialColorContent"><div class="tabs mode-tabs"><button data-mode="solid">Solid</button><button data-mode="gradient">Gradient</button><button data-mode="concentration">Density</button></div><div class="color-editor" id="colorEditor"></div><div id="gradientRange"></div></div></div></section>
+          <section class="section" id="curvatureSection"><div class="title"><span class="section-number">05</span><div><h2 class="material-subsection-label">Curvature Adjustment</h2></div></div><div class="calculated-curvature"><div><span>Maximum Curvature</span><strong id="maxCurvatureText">0.000 mm⁻¹</strong></div></div><div id="actualCurvatureControl"></div><div id="bendDirectionControl"></div><div id="fitOutput"></div></section>
+          <section class="section" id="designSpaceSection"><div class="title"><span class="section-number">06</span><div><h2>Humidity Preview</h2></div></div><div id="humidityPresets"></div><div class="humidity-simulation" aria-live="off"><div class="humidity-simulation-head"><span id="humidityEnvironmentName">Fog / dew</span><strong id="humidityText">95% RH</strong></div><div class="humidity-progress" aria-hidden="true"><i id="humidityProgressBar"></i></div><small class="humidity-simulation-status" id="humiditySimulationStatus" aria-live="polite">Simulation complete</small></div></section>
+          <section class="section" id="exportSection"><div class="title"><span class="section-number">07</span><div><h2>Export</h2></div></div><div class="exports"><button data-export="print"><b>↓</b><span><strong>Print</strong><small>A4 · front/back</small></span></button><button data-export="cut"><b>⌁</b><span><strong>Cut path</strong><small>DXF · mm</small></span></button></div></section>
         </div>
       </aside>
     </section>
@@ -499,7 +934,11 @@
     /* Single source of truth for current user selections and simulation inputs.
        Defaults: 10 × 10 mm Diamond, Nested Frames, Front, 3D, fiber 90°,
        RH 35% flat state. */
-    const state={source:'library',imported:null,pngFront:100,pngBack:0,outline:'diamond',outlineScale:1,pattern:'nestedFrames',layeredSvgSelected:false,base:style('#FFF100'),coating:style('#00A0E9'),nestedMiddle:style('#E60012'),nestedInner:style('#F29300'),nestedCore:style('#FFF100'),region:'base',surface:'front',viewMode:'3d',fiberDirection:90,humidity:35,humidityPreset:'dryIndoor',humidityAnimation:null,humiditySimulationProgress:0,humiditySimulationStatus:'ready'};
+    const state={workflow:'library',customStage:'empty',source:'library',imported:null,pngFront:100,pngBack:0,outline:'diamond',outlineScale:1,pattern:'nestedFrames',base:style('#FFF100'),coating:style('#00A0E9'),nestedMiddle:style('#E60012'),nestedInner:style('#F29300'),nestedCore:style('#FFF100'),region:'base',customColorExpanded:false,surface:'front',viewMode:'3d',fiberDirection:90,humidity:95,humidityPreset:'fogDew',humidityAnimation:null,humiditySimulationProgress:1,humiditySimulationStatus:'complete'};
+    let librarySnapshot=null;
+    const cloneStyle=value=>({...value,targetCMYK:value.targetCMYK?{...value.targetCMYK}:null});
+    function saveLibrarySnapshot(){librarySnapshot={outline:state.outline,outlineScale:state.outlineScale,pattern:state.pattern,base:cloneStyle(state.base),coating:cloneStyle(state.coating),nestedMiddle:cloneStyle(state.nestedMiddle),nestedInner:cloneStyle(state.nestedInner),nestedCore:cloneStyle(state.nestedCore),region:state.region,surface:state.surface,viewMode:state.viewMode,fiberDirection:state.fiberDirection,humidity:state.humidity,humidityPreset:state.humidityPreset,humiditySimulationProgress:state.humiditySimulationProgress,humiditySimulationStatus:state.humiditySimulationStatus}}
+    function restoreLibrarySnapshot(){if(librarySnapshot)Object.assign(state,librarySnapshot);state.source='library';state.imported=null;state.workflow='library';librarySnapshot=null}
     state.base.actualCurvature=.6;
     state.coating.actualCurvature=.6;state.coating.bendDirection='back';
     state.nestedMiddle.actualCurvature=.75;state.nestedMiddle.bendDirection='back';
@@ -591,6 +1030,7 @@
 
     const linkedPngFiles=new Map();let pendingSvgFile=null,awaitingLinkedPngs=false;
     function bitmapForStyle(st){return state.source==='svg'&&state.imported?state.imported.regions.find(region=>region.style===st&&region.bitmap):null}
+    function isSimulationBitmap(region){return !!(region?.bitmap&&state.workflow==='custom'&&state.customStage==='simulate')}
     function bitmapMetrics(region){
       const base=cmykSum(region.dominant.hex),front=base*region.frontOpacity/100,back=base*region.backOpacity/100,sum=front+back,difference=Math.abs(back-front);
       // Keep actual print concentrations intact; clamp only the fitted-model domain.
@@ -598,7 +1038,7 @@
       return {front,back,sum,difference,modelSum,magnitude,actualCurvature:(front>=back?1:-1)*magnitude,limited:sum>400};
     }
     function paintImportedRegion(ctx,region,s,view,applyBitmapOpacity=true){
-      if(region.bitmap){ctx.save();ctx.globalAlpha=applyBitmapOpacity?(view==='back'||view==='display-back'?region.backOpacity:region.frontOpacity)/100:1;ctx.drawImage(region.bitmap,0,0,s,s);ctx.restore();return}
+      if(region.bitmap){ctx.save();let opacity=applyBitmapOpacity?(view==='back'||view==='display-back'?region.backOpacity:region.frontOpacity)/100:1;if(applyBitmapOpacity&&isSimulationBitmap(region)){const printState=hiddenPrintState(region.style);opacity=(view==='back'||view==='display-back'?printState.backInkPercent:printState.frontInkPercent)/100}ctx.globalAlpha=opacity;ctx.drawImage(region.bitmap,0,0,s,s);ctx.restore();return}
       const components=importedRegionColorComponents(region),parts=components.length?components:[{mask:region.mask,bounds:[0,0,IMPORT_PIXELS,IMPORT_PIXELS]}];
       for(const component of parts){const layer=document.createElement('canvas');layer.width=layer.height=s;const paint=layer.getContext('2d'),[x,y,w,h]=component.bounds,scale=s/IMPORT_PIXELS,bounds=[x*scale,y*scale,w*scale,h*scale];paint.fillStyle=fill(paint,region.style,s,view,bounds);paint.fillRect(0,0,s,s);paint.globalCompositeOperation='destination-in';paint.drawImage(component.mask,...bounds);ctx.drawImage(layer,0,0)}
     }
@@ -801,6 +1241,7 @@
     }
     async function loadSvg(file){
       if(file.size>40*1024*1024)throw Error('SVG must be smaller than 40 MB');
+      const currentMaterialStyle=cloneStyle(activeStyle());
       const xml=new DOMParser().parseFromString(await file.text(),'image/svg+xml');
       if(xml.querySelector('parsererror')||xml.documentElement.localName!=='svg')throw Error('Invalid SVG file');
       await PngLayers.resolveImages(xml.documentElement,linkedPngFiles);
@@ -845,7 +1286,9 @@
         const cutPaths=cutRecords.map(record=>record.path),cutMappings=cutRecords.map(record=>({id:record.id,parts:[...record.parts],between:record.between||null})),sharedCutMappings=cutMappings.filter(item=>item.parts.length>1||item.between),hingeCandidates=cutMappings.flatMap(mapping=>mapping.parts.map(part=>({partId:part,cutId:mapping.id,shared:mapping.parts.length>1||!!mapping.between,reference:cutRecords.find(record=>record.id===mapping.id)?.path?.[0]||null})));
         const aspectRatio=heightMm/widthMm,majorAxis=Math.max(1,aspectRatio),minimumWidth=1/majorAxis,maximumWidth=50/majorAxis,defaultWidth=(minimumWidth+maximumWidth)/2;
         state.imported={name:file.name,widthMm:defaultWidth,heightMm:defaultWidth*aspectRatio,widthBaseMm:defaultWidth,widthMinMm:minimumWidth,widthMaxMm:maximumWidth,aspectRatio,regions:[],outlinePaths,cutPaths,cutPathCount:cutPaths.length,cutMappings,sharedCutMappings,hingeCandidates,ignoredOutlineDuplicateCount,contentBox,outlineId:outlineGroup?.id||'Outline',outlineDetected:!!outlineGroup};
-        state.base=style('#FFFFFF');
+        /* Keep the selected material, especially its Target |κ|, when the
+           imported Outline becomes the active material region. */
+        state.base=currentMaterialStyle;
         const outlineMask=outlineGroup?(outlineGroup.querySelector('image')?PngLayers.whiteAlpha(await rasterSvgLayer(root,outlineGroup,'color',widthMm,heightMm,contentBox)):await rasterSvgLayer(root,outlineGroup,'pattern',widthMm,heightMm,contentBox)):importCanvas();
         if(!outlineGroup){const ctx=outlineMask.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(...importedPlacement(IMPORT_PIXELS))}
         const cutMask=cutGroup?await rasterSvgLayer(root,cutGroup,'cut',widthMm,heightMm,contentBox,ignoredCutIds):importCanvas(),mechanicalCutMask=cutGroup?await rasterSvgLayer(root,cutGroup,'mechanical-cut',widthMm,heightMm,contentBox,ignoredCutIds):importCanvas();
@@ -883,8 +1326,10 @@
         state.imported.surfaceMask=outlineMask;state.imported.components=[];state.imported.componentsReady=false;
         state.imported.regionNames=state.imported.regions.map(region=>region.name);
         state.imported.summary='SVG loaded: '+file.name+' · Outline base + '+patternGroups.length+' Part'+(patternGroups.length===1?'':'s')+' · '+cutPaths.length+' unique cut path'+(cutPaths.length===1?'':'s');
-        stopHumidityAnimation();state.source='svg';state.region='base';state.humidity=35;state.humidityPreset='typicalAmbient';state.humiditySimulationProgress=0;state.humiditySimulationStatus='ready';state.layeredSvgSelected=true;geometryKey='';
-        defer3DRefresh=true;renderUI();setCamera();$('#outlineSizeControl').scrollIntoView({behavior:'smooth',block:'nearest'});
+        /* 95% RH fully activates the material's existing target curvature.
+           Changing the environment must not rewrite that target. */
+        stopHumidityAnimation();state.source='svg';state.region='base';state.humidity=HUMIDITY_MODEL_MAX;state.humidityPreset='fogDew';state.humiditySimulationProgress=1;state.humiditySimulationStatus='complete';geometryKey='';
+        defer3DRefresh=true;renderUI();setCamera();$('#materialSection').scrollIntoView({behavior:'smooth',block:'start'});
         const resume3D=()=>{defer3DRefresh=false;geometryKey='';refreshTexture()};
         if(window.requestIdleCallback)requestIdleCallback(resume3D,{timeout:1200});else setTimeout(resume3D,120);
         const importedSource=state.imported;
@@ -893,7 +1338,8 @@
           importedSource.componentsReady=true;window.__componentStats=importedSource.components.map(component=>({pixels:component.pixelCount,areas:[...component.regionAreas]}));geometryKey='';
           if(!defer3DRefresh)refreshTexture();
         }).catch(()=>{importedSource.componentsReady=false});
-        window.__svgDebug={outlineDetected:!!outlineGroup,outlineId:outlineGroup?.id||'Outline',regionNames:state.imported.regionNames,cutPathCount:cutPaths.length,ignoredOutlineDuplicateCount,cutMappings,sharedCutMappings,hingeCandidates,hingeCount:hingeCandidates.length,baseCurvature:0,regionCurvatures:[],effectiveBaseCurvature:0,effectiveRegionCurvatures:[],components:[],blockedEdges:0};
+        const baseCurvature=materialMetrics(state.base).actualCurvature;
+        window.__svgDebug={outlineDetected:!!outlineGroup,outlineId:outlineGroup?.id||'Outline',regionNames:state.imported.regionNames,cutPathCount:cutPaths.length,ignoredOutlineDuplicateCount,cutMappings,sharedCutMappings,hingeCandidates,hingeCount:hingeCandidates.length,baseCurvature,regionCurvatures:[],effectiveBaseCurvature:baseCurvature,effectiveRegionCurvatures:[],components:[],blockedEdges:0};
       }finally{root.remove()}
     }    async function loadPng(file){if(file.size>20*1024*1024)throw Error('PNG must be smaller than 20 MB');const url=URL.createObjectURL(file),image=new Image();try{await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(Error('Invalid PNG file'));image.src=url});if(!image.width||!image.height||image.width*image.height>25000000)throw Error('PNG dimensions are too large');const widthMm=10,heightMm=10*image.height/image.width,source={name:file.name,widthMm,heightMm,widthBaseMm:widthMm,aspectRatio:heightMm/widthMm,image},span=1.4*Math.max(widthMm,heightMm),canvas=importCanvas(),ctx=canvas.getContext('2d'),box=[(IMPORT_PIXELS-widthMm/span*IMPORT_PIXELS)/2,(IMPORT_PIXELS-heightMm/span*IMPORT_PIXELS)/2,widthMm/span*IMPORT_PIXELS,heightMm/span*IMPORT_PIXELS];ctx.drawImage(image,...box);const data=ctx.getImageData(0,0,IMPORT_PIXELS,IMPORT_PIXELS),alphaMask=importCanvas(),alpha=alphaMask.getContext('2d'),out=alpha.createImageData(IMPORT_PIXELS,IMPORT_PIXELS);let weighted=0,total=0;for(let i=0;i<data.data.length;i+=4){const a=data.data[i+3]/255;if(a<=0)continue;out.data[i]=out.data[i+1]=out.data[i+2]=255;out.data[i+3]=data.data[i+3];if((i/4)%4!==0)continue;const hex='#'+[data.data[i],data.data[i+1],data.data[i+2]].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();weighted+=cmykObjectSum(cmyk(hex))*a;total+=a}alpha.putImageData(out,0,0);source.alphaMask=alphaMask;source.alphaData=data;source.meanCMYKSum=total?weighted/total:0;state.imported=source;state.source='png';state.pngFront=100;state.pngBack=0;state.humidity=35;geometryKey='';renderUI();setCamera();$('#materialSection').scrollIntoView({behavior:'smooth',block:'start'})}finally{URL.revokeObjectURL(url)}}
     function scaledPoint(x,y){const scale=scaleValue();return [x*scale,y*scale]}
@@ -922,7 +1368,7 @@
     /* Approximate the visible print color at a given front/back ink percentage
        by linearly mixing the selected RGB color with white. */
     function mixWithWhite(hex,inkPercent){const t=Math.max(0,Math.min(1,inkPercent/100)),rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),mixed=rgb.map(v=>Math.round(255+(v-255)*t));return '#'+mixed.map(v=>v.toString(16).padStart(2,'0')).join('')}
-    function surfaceInkPercent(st,view){const bitmap=bitmapForStyle(st);if(bitmap)return view==='back'?bitmap.backOpacity:bitmap.frontOpacity;if(state.source==='png'&&state.imported)return view==='back'?state.pngBack:state.pngFront;const p=hiddenPrintState(st);return view==='back'?p.backInkPercent:p.frontInkPercent}
+    function surfaceInkPercent(st,view){const bitmap=bitmapForStyle(st);if(bitmap&&!isSimulationBitmap(bitmap))return view==='back'?bitmap.backOpacity:bitmap.frontOpacity;if(state.source==='png'&&state.imported)return view==='back'?state.pngBack:state.pngFront;const p=hiddenPrintState(st);return view==='back'?p.backInkPercent:p.frontInkPercent}
     function surfaceColor(st,hex,view){return view==='front'||view==='back'?mixWithWhite(hex,surfaceInkPercent(st,view)):hex}
     /* Return either a solid fill or a CanvasGradient for a material region.
        Concentration Gradient always runs from white/zero toward target color. */
@@ -1143,10 +1589,25 @@
     function maxCurvatureFromCMYKSum(value){return surfaceMaxKappa(value)}
     /* The fitted surface returns a non-negative magnitude. A separate direction
        flag converts that magnitude into the signed value used by the 3D model. */
-    function materialMetrics(st){const bitmap=bitmapForStyle(st);if(bitmap){const p=bitmapMetrics(bitmap);return {baseCMYKSum:p.sum,maxCurvature:surfaceMaxKappa(p.modelSum),curvatureMagnitude:p.magnitude,bendDirection:p.actualCurvature<0?'back':'front',actualCurvature:p.actualCurvature,limited:p.limited}}if(state.source==='png'&&state.imported){const png=pngMetrics();return {baseCMYKSum:png.sum,maxCurvature:surfaceMaxKappa(png.sum),curvatureMagnitude:png.magnitude,bendDirection:png.actualCurvature<0?'back':'front',actualCurvature:png.actualCurvature,limited:png.limited}}const sumA=st.mode==='gradient'?cmykSum(st.colorA):cmykObjectSum(currentTargetCMYK(st)),sumB=st.mode==='gradient'?cmykSum(st.colorB):sumA,baseCMYKSum=Math.max(sumA,sumB),maxCurvature=maxCurvatureFromCMYKSum(baseCMYKSum),rawCurvature=Number(st.actualCurvature),safeCurvature=Number.isFinite(rawCurvature)?Math.abs(rawCurvature):0,curvatureMagnitude=Math.max(0,Math.min(safeCurvature,maxCurvature)),bendDirection=st.bendDirection==='back'?'back':'front',actualCurvature=(bendDirection==='front'?1:-1)*curvatureMagnitude;return {baseCMYKSum,maxCurvature,curvatureMagnitude,bendDirection,actualCurvature,limited:safeCurvature>maxCurvature+1e-9}}
+    function materialMetrics(st){
+      const bitmap=bitmapForStyle(st);
+      if(bitmap){
+        if(isSimulationBitmap(bitmap)){
+          const baseCMYKSum=cmykSum(bitmap.dominant.hex),maxCurvature=surfaceMaxKappa(baseCMYKSum),rawCurvature=Number(st.actualCurvature),safeCurvature=Number.isFinite(rawCurvature)?Math.abs(rawCurvature):0,curvatureMagnitude=Math.max(0,Math.min(safeCurvature,maxCurvature)),bendDirection=st.bendDirection==='back'?'back':'front',actualCurvature=(bendDirection==='front'?1:-1)*curvatureMagnitude;
+          return {baseCMYKSum,maxCurvature,curvatureMagnitude,bendDirection,actualCurvature,limited:safeCurvature>maxCurvature+1e-9};
+        }
+        const p=bitmapMetrics(bitmap);return {baseCMYKSum:p.sum,maxCurvature:surfaceMaxKappa(p.modelSum),curvatureMagnitude:p.magnitude,bendDirection:p.actualCurvature<0?'back':'front',actualCurvature:p.actualCurvature,limited:p.limited};
+      }
+      if(state.source==='png'&&state.imported){const png=pngMetrics();return {baseCMYKSum:png.sum,maxCurvature:surfaceMaxKappa(png.sum),curvatureMagnitude:png.magnitude,bendDirection:png.actualCurvature<0?'back':'front',actualCurvature:png.actualCurvature,limited:png.limited}}
+      const sumA=st.mode==='gradient'?cmykSum(st.colorA):cmykObjectSum(currentTargetCMYK(st)),sumB=st.mode==='gradient'?cmykSum(st.colorB):sumA,baseCMYKSum=Math.max(sumA,sumB),maxCurvature=maxCurvatureFromCMYKSum(baseCMYKSum),rawCurvature=Number(st.actualCurvature),safeCurvature=Number.isFinite(rawCurvature)?Math.abs(rawCurvature):0,curvatureMagnitude=Math.max(0,Math.min(safeCurvature,maxCurvature)),bendDirection=st.bendDirection==='back'?'back':'front',actualCurvature=(bendDirection==='front'?1:-1)*curvatureMagnitude;return {baseCMYKSum,maxCurvature,curvatureMagnitude,bendDirection,actualCurvature,limited:safeCurvature>maxCurvature+1e-9}
+    }
     /* Numerically invert |κ| = F(Csum, |ΔC|), then split the selected CMYK sum
        between both faces. ΔC follows the paper definition Cback - Cfront. */
-    function hiddenPrintState(st){const bitmap=bitmapForStyle(st);if(bitmap){const p=bitmapMetrics(bitmap);return {frontInkPercent:bitmap.frontOpacity,backInkPercent:bitmap.backOpacity,frontConcentration:p.front,backConcentration:p.back,cmykConcentrationSum:p.sum,cmykConcentrationDifference:p.difference,signedCMYKConcentrationDifference:p.back-p.front,predictedCurvature:p.magnitude,limited:p.limited}}const material=materialMetrics(st),inverse=invertSurfaceDifference(material.baseCMYKSum,material.curvatureMagnitude),difference=inverse.difference,backHigher=material.bendDirection==='back',frontConcentration=(material.baseCMYKSum+(backHigher?-difference:difference))/2,backConcentration=(material.baseCMYKSum+(backHigher?difference:-difference))/2,frontInkPercent=material.baseCMYKSum>0?frontConcentration/material.baseCMYKSum*100:50,backInkPercent=material.baseCMYKSum>0?backConcentration/material.baseCMYKSum*100:50,signedDifference=backConcentration-frontConcentration;return {frontInkPercent,backInkPercent,inkPercentSum:100,inkPercentDifference:material.baseCMYKSum>0?difference/material.baseCMYKSum*100:0,signedInkPercentDifference:material.baseCMYKSum>0?signedDifference/material.baseCMYKSum*100:0,cmykConcentrationSum:material.baseCMYKSum,cmykConcentrationDifference:difference,signedCMYKConcentrationDifference:signedDifference,frontConcentration,backConcentration,predictedCurvature:surfaceKappa(material.baseCMYKSum,difference),curvatureDirection:backHigher?'back-dominant':'front-dominant',mapping:CONCENTRATION_CURVATURE_MAPPING.type,uiExposed:true,limited:inverse.limited}}
+    function hiddenPrintState(st){
+      const bitmap=bitmapForStyle(st);
+      if(bitmap&&!isSimulationBitmap(bitmap)){const p=bitmapMetrics(bitmap);return {frontInkPercent:bitmap.frontOpacity,backInkPercent:bitmap.backOpacity,frontConcentration:p.front,backConcentration:p.back,cmykConcentrationSum:p.sum,cmykConcentrationDifference:p.difference,signedCMYKConcentrationDifference:p.back-p.front,predictedCurvature:p.magnitude,limited:p.limited}}
+      const material=materialMetrics(st),inverse=invertSurfaceDifference(material.baseCMYKSum,material.curvatureMagnitude),difference=inverse.difference,backHigher=material.bendDirection==='back',frontConcentration=(material.baseCMYKSum+(backHigher?-difference:difference))/2,backConcentration=(material.baseCMYKSum+(backHigher?difference:-difference))/2,frontInkPercent=material.baseCMYKSum>0?frontConcentration/material.baseCMYKSum*100:50,backInkPercent=material.baseCMYKSum>0?backConcentration/material.baseCMYKSum*100:50,signedDifference=backConcentration-frontConcentration;return {frontInkPercent,backInkPercent,inkPercentSum:100,inkPercentDifference:material.baseCMYKSum>0?difference/material.baseCMYKSum*100:0,signedInkPercentDifference:material.baseCMYKSum>0?signedDifference/material.baseCMYKSum*100:0,cmykConcentrationSum:material.baseCMYKSum,cmykConcentrationDifference:difference,signedCMYKConcentrationDifference:signedDifference,frontConcentration,backConcentration,predictedCurvature:surfaceKappa(material.baseCMYKSum,difference),curvatureDirection:backHigher?'back-dominant':'front-dominant',mapping:CONCENTRATION_CURVATURE_MAPPING.type,uiExposed:true,limited:inverse.limited}
+    }
     function signedActivationRatio(st){
       const material=materialMetrics(st);
       return material.maxCurvature>1e-9?Math.max(-1,Math.min(1,material.actualCurvature/material.maxCurvature)):0;
@@ -1218,9 +1679,8 @@
       const shapes={square:'<rect x="12" y="6" width="40" height="40"></rect>',diamond:'<path d="M32 4L58 26L32 48L6 26Z"></path>',rectangle:'<rect x="6" y="14" width="52" height="24"></rect>',ribbonStrip:'<rect x="5" y="19" width="54" height="14"></rect>',circle:'<circle cx="32" cy="26" r="20"></circle>',ellipse:'<ellipse cx="32" cy="26" rx="26" ry="13"></ellipse>',triangle:'<path d="M32 5L59 47H5Z"></path>',hexagon:'<path d="M6 26L18 7H46L58 26L46 45H18Z"></path>',petal:'<path d="M5 26C17 4 47 4 59 26C47 48 17 48 5 26Z"></path>'};
       return `<svg class="outline-thumb" viewBox="0 0 64 52" aria-hidden="true">${shapes[id]||shapes.square}</svg>`;
     }
-    function layeredSvgThumbnail(){return `<svg class="outline-thumb" viewBox="0 0 64 52" aria-hidden="true"><path d="M15 18h35v25H15zM21 12h29v6H21zM27 6h23v6H27z"></path></svg>`}
-    /* ======================================================================
-       01. UI RENDERER
+     /* ======================================================================
+        01. UI RENDERER
        Regenerates all data-driven controls from state, then calls bindDynamic()
        so newly created buttons/inputs receive event handlers.
        ====================================================================== */
@@ -1242,29 +1702,48 @@
       return `<svg class="outline-thumb humidity-icon" viewBox="0 0 54 44" aria-hidden="true"><g>${icons[id]||icons.typicalAmbient}</g></svg>`;
     }
     function renderUI(){
-      const importedSvg=state.source==='svg'&&state.imported;
-      $('#outlineSection').hidden=false;
-      $('#patternSection').hidden=false;
-      $('#patternSection').classList.toggle('pattern-disabled',!!importedSvg);
-      $('#patternSection').setAttribute('aria-disabled',String(!!importedSvg));
+      const customMode=state.workflow==='custom',importedSvg=customMode&&state.customStage==='simulate'&&state.source==='svg'&&state.imported,awaitingImport=customMode&&!importedSvg;
+      const fiberSection=$('#fiberDirectionSection'),materialSection=$('#materialSection'),curvatureSection=$('#curvatureSection'),controlsScroll=$('.controls .scroll');
+      if(!customMode)controlsScroll.insertBefore(fiberSection,materialSection);
+      if(curvatureSection.parentElement!==materialSection)materialSection.appendChild(curvatureSection);
+      $('.workspace').classList.toggle('custom-empty-mode',awaitingImport);
+      $('#outlineSection').hidden=customMode;
+      $('#patternSection').hidden=customMode;
+      $('#fiberDirectionSection').hidden=false;
+      $('#importSection').hidden=!customMode;
+      $('#customImportHint').textContent=awaitingLinkedPngs?'Select the linked image files':'';
+      $('#customImportButton').setAttribute('aria-label',awaitingLinkedPngs?'Select linked PNG files':'Import SVG');
+      $('#materialSection').hidden=false;
+      $('#curvatureSection').hidden=false;
+      $('#designSpaceSection').hidden=false;
+      $('#exportSection').hidden=false;
+      $('#materialTitle').textContent='Configure Regional Parameters';
+      const colorExpanded=!customMode||state.customColorExpanded;
+      $('#materialColorHeading').innerHTML=customMode?`<button class="material-color-heading is-collapsible" id="materialColorToggle" type="button" aria-expanded="${colorExpanded}"><span class="material-color-title material-subsection-label">Color</span><i class="accordion-chevron" aria-hidden="true"></i></button>`:'<div class="material-color-heading"><h2 class="material-subsection-label">Color</h2></div>';
+      $('#materialColorContent').hidden=!colorExpanded;
+      $('#fiberDirectionControl').innerHTML=rangeHTML('fiberDirection','Material Orientation',state.fiberDirection,180,'°',1);
+      const numberedSections=customMode?['fiberDirectionSection','materialSection','designSpaceSection','exportSection']:['outlineSection','patternSection','fiberDirectionSection','materialSection','designSpaceSection','exportSection'];
+      numberedSections.forEach((id,index)=>{const number=$(`#${id} .section-number`);if(number)number.textContent=String(index+1).padStart(2,'0')});
+      const curvatureNumber=$('#curvatureSection .section-number');if(curvatureNumber)curvatureNumber.hidden=true;
+      $$('[data-workflow]').forEach(button=>{const selected=button.dataset.workflow===state.workflow;button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected))});
       const parts=editableParts();if(!parts.some(part=>part.id===state.region))state.region=parts[0].id;
       const o=outlines.find(x=>x.id===state.outline),p=state.pattern==='none'?NO_PATTERN:patterns.find(x=>x.id===state.pattern),st=activeStyle(),material=materialMetrics(st);st.actualCurvature=material.curvatureMagnitude;
       /* UI rebuilds can change the selected region or its material mapping.
          Force the next animation frame to solve the new deformation field. */
       deformationKey='';
-      $('#outlines').innerHTML=outlines.map(x=>`<button class="card outline-card ${!state.layeredSvgSelected&&x.id===state.outline?'selected':''}" data-outline="${x.id}">${outlineThumbnail(x.id)}<span><strong>${x.name}</strong></span></button>`).join('')+`<button id="outlineLayeredSvg" class="card outline-card outline-upload-card ${state.layeredSvgSelected?'selected':''}" type="button" aria-label="Upload layered SVG">${layeredSvgThumbnail()}<span><strong>Layered SVG</strong></span></button>`;
+      $('#outlines').innerHTML=outlines.map(x=>`<button class="card outline-card ${x.id===state.outline?'selected':''}" data-outline="${x.id}">${outlineThumbnail(x.id)}<span><strong>${x.name}</strong></span></button>`).join('');
       const currentSize=sizeLabel(o);
       if(importedSvg){
-        const bounds=importedWidthBounds(),width=state.imported.widthMm,height=width*state.imported.aspectRatio,scale=width/(state.imported.widthBaseMm||width),minLabel=`${formatMm(bounds.min)} × ${formatMm(bounds.min*state.imported.aspectRatio)} mm`,maxLabel=`${formatMm(bounds.max)} × ${formatMm(bounds.max*state.imported.aspectRatio)} mm`;
-        $('#outlineSizeControl').innerHTML=`<div class="outline-size"><div class="outline-size-head"><span>Size</span><strong id="importedSizeText">${formatMm(width)} × ${formatMm(height)} mm</strong></div><input id="importWidthMm" type="range" min="${bounds.min}" max="${bounds.max}" step="0.01" value="${width}" aria-label="Imported SVG size"><div class="outline-size-limits"><span>${minLabel}</span><span><strong id="importWidthScaleText">${scale.toFixed(2)}×</strong></span><span>${maxLabel}</span></div></div>`;
+        const bounds=importedWidthBounds(),width=state.imported.widthMm,height=width*state.imported.aspectRatio,minLabel=`${formatMm(bounds.min)} × ${formatMm(bounds.min*state.imported.aspectRatio)} mm`,maxLabel=`${formatMm(bounds.max)} × ${formatMm(bounds.max*state.imported.aspectRatio)} mm`;
+        $('#fiberSizeControl').innerHTML=`<div class="range size-range"><label><span>Material Size</span><strong id="importedSizeText">${formatMm(width)} × ${formatMm(height)} mm</strong></label><input id="importWidthMm" type="range" min="${bounds.min}" max="${bounds.max}" step="0.01" value="${width}" aria-label="Imported SVG material size"><div class="outline-size-limits"><span>${minLabel}</span><span>${maxLabel}</span></div></div>`;
       }else{
         const bounds=scaleBounds(o),minSize=sizeLabel(o,bounds.min),maxSize=sizeLabel(o,bounds.max);
-        $('#outlineSizeControl').innerHTML=`<div class="outline-size"><div class="outline-size-head"><span>Size</span><strong id="outlineSizeText">${currentSize}</strong></div><input id="outlineScale" type="range" min="${bounds.min}" max="${bounds.max}" step="0.01" value="${scaleValue()}" aria-label="Proportional outline size"><div class="outline-size-limits"><span>${minSize}</span><span><strong id="outlineScaleText">${scaleValue().toFixed(2)}×</strong></span><span>${maxSize}</span></div></div>`;
+        $('#fiberSizeControl').innerHTML=!customMode?`<div class="range size-range"><label><span>Material Size</span><strong id="outlineSizeText">${currentSize}</strong></label><input id="outlineScale" type="range" min="${bounds.min}" max="${bounds.max}" step="0.01" value="${scaleValue()}" aria-label="Proportional outline material size"><div class="outline-size-limits"><span>${minSize}</span><span>${maxSize}</span></div></div>`:'';
       }
       const skipPattern=!importedSvg&&state.outline==='eyelashSvg',patternOptions=[NO_PATTERN,...patterns];$('#patterns').hidden=skipPattern;$('#patternSkip').hidden=!skipPattern;$('#patterns').innerHTML=skipPattern?'':patternOptions.map(x=>`<button class="card pattern-card ${x.id===state.pattern?'selected':''}" data-pattern="${x.id}" title="${x.family||x.name}" ${importedSvg?'disabled':''}>${mark(x.id)}<span><strong>${x.name}</strong></span><i></i></button>`).join('');
       const cutCount=state.pattern==='semiEllipse'?18:state.pattern==='nestedFrames'?6:isLibraryPattern()?libraryCutPaths().length:0,creaseCount=state.pattern==='rectangleCrease'?6:0,maskCount=state.pattern==='semiEllipse'?18:isLibraryPattern()?1:0;
       $('#layers').innerHTML=`<div class="layer">${mark('semiEllipse')}<div class="layer-name"><strong>SelectedPatternCutCurves</strong><small>PatternCutFilter → CutCurves</small></div><span class="semantic-count">${cutCount}</span></div><div class="layer">${mark('rectangleCrease')}<div class="layer-name"><strong>MappedCreasePattern</strong><small>CreaseFilter → Trim with Region</small></div><span class="semantic-count">${creaseCount}</span></div><div class="layer">${mark('semiEllipse')}<div class="layer-name"><strong>SelectedPatternCoatingMasks A</strong><small>18 unique masks; 108 duplicate records in the GHX</small></div><span class="semantic-count">${maskCount}</span></div>`;
-      const humidityGroups=[{id:'ambient',name:'Ambient Conditions'},{id:'human',name:'Human-related Conditions'}];
+      const humidityGroups=[{id:'ambient',name:'Ambient Environments'},{id:'human',name:'Human Micro Environments'}];
       $('#humidityPresets').innerHTML=`<div class="humidity-groups">${humidityGroups.map(group=>`<section class="humidity-group"><h3 class="humidity-group-title">${group.name}</h3><div class="outline-grid humidity-presets">${humidityPresets.filter(item=>item.group===group.id).map(item=>`<button class="card outline-card humidity-preset ${state.humidityPreset===item.id?'selected':''}" type="button" data-humidity-preset="${item.id}" aria-pressed="${state.humidityPreset===item.id}" aria-label="${item.name}">${humidityIcon(item.id)}<span><strong class="humidity-preset-name">${item.name}</strong></span></button>`).join('')}</div></section>`).join('')}</div>`;
       $('#region').innerHTML=parts.map(part=>`<option value="${part.id}">${part.name}</option>`).join('');$('#region').value=state.region;
       $$('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===st.mode));
@@ -1282,18 +1761,18 @@
       $('#actualCurvatureControl').innerHTML=targetCurvatureHTML(material.curvatureMagnitude,material.maxCurvature);
       $('#bendDirectionControl').innerHTML=directionHTML(st);
       $('#fitOutput').innerHTML=fitOutputHTML(st);
-      $('#fiberDirectionControl').innerHTML=rangeHTML('fiberDirection','Fiber',state.fiberDirection,180,'°',1);
-      const bitmap=bitmapForStyle(st);
-      for(const selector of ['.mode-tabs','#gradientRange','.calculated-curvature','#actualCurvatureControl','#bendDirectionControl','#fitOutput'])$('#materialStandard').querySelector(selector).hidden=!!bitmap;
-      if(bitmap)$('#colorEditor').innerHTML=bitmapControlsHTML(bitmap);
-      $('#caseHint').hidden=state.pattern==='none';
+      const bitmap=bitmapForStyle(st),simulationBitmap=isSimulationBitmap(bitmap);
+      $('#colorEditor').hidden=simulationBitmap;
+      for(const selector of ['.mode-tabs','#gradientRange'])$('#materialStandard').querySelector(selector).hidden=!!bitmap;
+      for(const selector of ['.calculated-curvature','#actualCurvatureControl','#bendDirectionControl','#fitOutput'])$(selector).hidden=!!bitmap&&!simulationBitmap;
+      if(bitmap)$('#colorEditor').innerHTML=simulationBitmap?'':bitmapControlsHTML(bitmap);
       $('#sizeStatus').textContent='Live · '+currentSize;
       refreshTexture();bindDynamic();
     }
     /* Reusable markup factories for unsigned and signed range controls. */
     function rangeHTML(id,label,value,max,unit,step=1){return `<div class="range"><label><span>${label}</span><strong id="${id}Text">${value}${unit}</strong></label><input id="${id}" type="range" min="0" max="${max}" step="${step}" value="${value}"></div>`}
-    function targetCurvatureHTML(value,maximum){return `<div class="range target-kappa"><div class="target-kappa-head"><span>Target |κ|</span><label class="target-kappa-value"><input id="actualCurvatureNumber" type="number" min="0" max="${maximum.toFixed(4)}" step="0.001" value="${value.toFixed(3)}" aria-label="Target absolute curvature">mm⁻¹</label></div><input id="actualCurvature" type="range" min="0" max="${maximum.toFixed(4)}" step="0.001" value="${value.toFixed(3)}" aria-label="Target absolute curvature"></div>`}
-    function directionHTML(st){const direction=st.bendDirection==='back'?'back':'front';return `<div class="direction-control"><span>More toner</span><div class="direction-tabs"><button type="button" data-bend-direction="front" class="${direction==='front'?'active':''}">Front</button><button type="button" data-bend-direction="back" class="${direction==='back'?'active':''}">Back</button></div></div>`}
+    function targetCurvatureHTML(value,maximum){return `<div class="range target-kappa"><div class="target-kappa-head"><span>Target Curvature</span><label class="target-kappa-value"><input id="actualCurvatureNumber" type="number" min="0" max="${maximum.toFixed(4)}" step="0.001" value="${value.toFixed(3)}" aria-label="Target curvature">mm⁻¹</label></div><input id="actualCurvature" type="range" min="0" max="${maximum.toFixed(4)}" step="0.001" value="${value.toFixed(3)}" aria-label="Target curvature"></div>`}
+    function directionHTML(st){const direction=st.bendDirection==='back'?'back':'front';return `<div class="direction-control"><span></span><div class="direction-tabs"><button type="button" data-bend-direction="front" class="${direction==='front'?'active':''}">Front</button><button type="button" data-bend-direction="back" class="${direction==='back'?'active':''}">Back</button></div></div>`}
     function fitOutputHTML(st){const allocation=hiddenPrintState(st),fmt=value=>formatPrintChannel(value)+'%';return `<div class="fit-output"><div><small>CΣ</small><strong>${fmt(allocation.cmykConcentrationSum)}</strong></div><div><small>|ΔC|</small><strong>${fmt(allocation.cmykConcentrationDifference)}</strong></div><div><small>Front</small><strong>${fmt(allocation.frontConcentration)}</strong></div><div><small>Back</small><strong>${fmt(allocation.backConcentration)}</strong></div><div class="fit-output-note" data-status="${allocation.limited?'limited':'ok'}">${allocation.limited?'Clamped to fitted range':'Surface inverse · |κ| '+allocation.predictedCurvature.toFixed(3)+' mm⁻¹'}</div></div>`}
     /* Lightweight refresh path used while dragging the color picker/CMYK fields:
        updates limits, readouts, 2D previews, and 3D texture without rebuilding
@@ -1316,9 +1795,34 @@
        and non-negative target curvature plus bend direction.
        ====================================================================== */
     function bindDynamic(){
-      const importSvg=async file=>{if(!file)return;const previous={source:state.source,imported:state.imported,base:state.base,region:state.region,humidity:state.humidity};try{await loadSvg(file);awaitingLinkedPngs=false}catch(error){Object.assign(state,previous);renderUI();if(error.message.startsWith('Select linked PNG')){awaitingLinkedPngs=true;toast('Click Layered SVG to select linked PNGs')}else toast(error.message)}};
-      const svgInput=$('#svgUpload');if(svgInput)svgInput.onchange=async e=>{pendingSvgFile=e.target.files?.[0];linkedPngFiles.clear();awaitingLinkedPngs=false;await importSvg(pendingSvgFile);e.target.value=''};
-      const outlineLayeredSvg=$('#outlineLayeredSvg');if(outlineLayeredSvg&&svgInput)outlineLayeredSvg.onclick=()=>{state.layeredSvgSelected=true;$$('[data-outline]').forEach(button=>button.classList.remove('selected'));outlineLayeredSvg.classList.add('selected');(awaitingLinkedPngs?$('#linkedPngFiles'):svgInput).click()};
+      const materialColorToggle=$('#materialColorToggle');if(materialColorToggle)materialColorToggle.onclick=()=>{state.customColorExpanded=!state.customColorExpanded;renderUI()};
+      $$('[data-workflow]').forEach(button=>button.onclick=()=>{
+        const next=button.dataset.workflow;if(next===state.workflow)return;
+        stopHumidityAnimation();
+        if(next==='custom'){
+          saveLibrarySnapshot();state.workflow='custom';state.customStage='empty';state.source='library';state.imported=null;state.layeredSvgSelected=false;state.region='base';state.customColorExpanded=false;state.humidity=HUMIDITY_MODEL_MIN;state.humidityPreset='typicalAmbient';state.humiditySimulationProgress=0;state.humiditySimulationStatus='ready';
+        }else{
+          restoreLibrarySnapshot();awaitingLinkedPngs=false;pendingSvgFile=null;linkedPngFiles.clear();
+          state.humidity=HUMIDITY_MODEL_MAX;state.humidityPreset='fogDew';state.humiditySimulationProgress=1;state.humiditySimulationStatus='complete';
+        }
+        geometryKey='';deformationKey='';renderUI();renderFlatPreviews();updateSceneMeta();refreshTexture();
+      });
+      const importSvg=async file=>{
+        if(!file)return;
+        const previousState={...state};
+        try{
+          state.customStage='simulate';
+          await loadSvg(file);
+          awaitingLinkedPngs=false;renderUI();renderFlatPreviews();updateSceneMeta();refreshTexture();
+        }catch(error){
+          Object.assign(state,previousState);
+          const needsLinkedPngs=error.message.startsWith('Select linked PNG');
+          awaitingLinkedPngs=needsLinkedPngs;renderUI();
+          toast(needsLinkedPngs?'Select the linked PNG files':error.message);
+        }
+      };
+      const svgInput=$('#svgUpload'),importButton=$('#customImportButton');if(svgInput)svgInput.onchange=async e=>{pendingSvgFile=e.target.files?.[0];linkedPngFiles.clear();awaitingLinkedPngs=false;await importSvg(pendingSvgFile);e.target.value=''};
+      if(importButton&&svgInput)importButton.onclick=()=>{(awaitingLinkedPngs?$('#linkedPngFiles'):svgInput).click()};
       $('#linkedPngFiles').onchange=async e=>{for(const file of e.target.files)linkedPngFiles.set(file.name,file);await importSvg(pendingSvgFile);e.target.value=''};
       $$('[data-bitmap-face]').forEach(input=>input.oninput=()=>{const region=bitmapForStyle(activeStyle());if(!region)return;const face=input.dataset.bitmapFace,opacity=Math.max(0,Math.min(100,Number(input.value)||0)),otherFace=face==='front'?'back':'front';region[face+'Opacity']=opacity;region[otherFace+'Opacity']=100-opacity;const otherInput=$(`[data-bitmap-face="${otherFace}"]`);if(otherInput)otherInput.value=region[otherFace+'Opacity'];$('#bitmap-'+face+'-value').textContent=opacity+'%';$('#bitmap-'+otherFace+'-value').textContent=region[otherFace+'Opacity']+'%';$('#bitmapMetrics').innerHTML=bitmapReadoutHTML(bitmapMetrics(region));deformationKey='';refreshTexture()});
       const widthInput=$('#importWidthMm');if(widthInput)widthInput.oninput=()=>{if(state.source==='svg'&&state.imported){const bounds=importedWidthBounds(),next=Math.max(bounds.min,Math.min(bounds.max,Number(widthInput.value)||bounds.min));state.imported.widthMm=next;state.imported.heightMm=next*state.imported.aspectRatio;geometryKey='';renderFlatPreviews();updateSceneMeta();const sizeText=$('#importedSizeText');if(sizeText)sizeText.textContent=sizeLabel();const scaleText=$('#importWidthScaleText');if(scaleText)scaleText.textContent=(next/(state.imported.widthBaseMm||next)).toFixed(2)+'×';refreshTexture()}};

@@ -13,7 +13,7 @@ MilliHygro 是研究型材料设计工具，不是营销页。界面视觉应服
 
 1. **让设计对象成为视觉中心**：3D 形变和 Front/Back Print 的面积必须明显大于控制区。
 2. **让制造参数可追溯**：颜色、CMYK、曲率、纤维方向、尺寸与导出动作应具有稳定层级。
-3. **让非专业用户能顺序操作**：右栏严格维持 01→05 的任务流程。
+3. **让非专业用户能顺序操作**：右栏在 Structural library 模式按 01→07 排列；Custom Import 模式先导入 SVG，再按 01→05 排列 Fiber Direction、Material Design、Curvature adjustment、Design Space 与 Export。
 4. **让论文截图稳定一致**：字号、间距、边框、选中态、控制密度尽量使用固定 token，减少“每个组件自己长一套”的问题。
 
 视觉关键词：
@@ -371,7 +371,7 @@ Scrollbar 应保持低对比度，不成为视觉焦点。
 
 ## 10. Section 规范
 
-每个 `01 / 02 / 03 / 04 / 05`：
+结构库模式中的 `01–07` 与 Custom Import 模式中的 `01–05`：
 
 ```text
 margin-bottom = 12 px
@@ -420,6 +420,14 @@ margin-top 2 px
 ```
 
 描述应解释任务，不重复标题。
+
+### 10.5 Workflow Selector 与 Custom Import
+
+- Workflow selector 固定在右侧控制栏内容区最上方，使用与其他 Mode Switch 一致的中性底色、低圆角和 Accent 底部选中线。
+- 两种模式为 `Use the Structural library` 与 `Custom Import`；按钮最小高度 44 px，并提供 `aria-pressed` 状态和键盘焦点态。
+- Structural library 保留 Outline、Pattern、Fiber Direction、Material、Curvature adjustment、Design Space、Export 的顺序与 01–07 编号。
+- Custom Import 将 `00 Import` 作为独立 Section，上传按钮命名为 `Import SVG`；Outline 与 Pattern 不显示。导入后依次显示独立的 Fiber Direction、Material Design、Curvature adjustment、Design Space、Export，并从 01 重新编号至 05。
+- Custom Import 未导入 SVG 前，左侧仍保持三个工作分区：上方 3D 视区、下方 Front 与 Back 预览；只清空分区内容，不合并或隐藏分区，也不显示默认示例。右侧保留导入按钮与完整控制面板，上传后由 SVG 数据驱动模拟视图。
 
 ---
 
@@ -1142,7 +1150,7 @@ Do not overlay readout on artwork
 
 ## 33. Design Space：环境湿度模拟
 
-Design Space 是独立于 Material 的 `04` Section，位于 Material 后、Export 前；Export 顺延为 `05`。Humidity 控件不再放在 Material 内，Fiber Direction 等材料参数仍属于 Material。
+Design Space 是独立于 Material 的 Section，位于材料与曲率设置之后、Export 之前。Humidity 控件放在 Design Space；Fiber Direction 在两个工作流中均以独立 Section 显示。
 
 ### 33.1 环境选项
 
@@ -1192,3 +1200,61 @@ simulationEnd   = clamp(referenceMax, 35, 95)
 ```
 
 区间完全位于模型范围之外时，形变停留在最近的有效边界；不得按 35% 以下或 95% 以上外推响应。Design Space 显示简洁的模型范围说明，避免用户把参考区间误认为已建模范围。
+
+## 34. 旧版界面样式层级参考（仅作视觉参考）
+
+本节依据 `11_29_Design_Tool - 副本/index.html` 的最终生效样式整理，用于理解紧凑型研究工具的字体层级和组件处理方式。它是**样式参考**，不是当前 HTML 的逐项改版要求：不迁移旧版文案、组件名称、页面结构或交互顺序；本节数值也不覆盖前文针对当前版本记录的规范。实现当前页面时仍以当前 HTML 和本规范对应的现行章节为准，只有明确提出视觉调整时才选用本节的参考规则。
+
+### 34.1 字体与文字层级
+
+旧版使用 Open Sans，fallback 为 Arial / sans-serif；主要字重为 400、600、700、800。层级通过字号、字重、颜色和留白区分，不依赖大量装饰。
+
+| 层级 | 旧版参考样式 | 视觉职责 |
+|---|---|---|
+| 品牌名 | 18 px / 700，略紧字距 | 控制栏身份识别，低于工作区状态信息的视觉优先级 |
+| 工作区状态 | 11.5 px / 600；紧凑胶囊容器 | 显示 RH、Fiber、Curvature 等当前状态，彼此等权；尺寸状态靠右 |
+| Section 标题 | 14 px / 700，约 20 px 行高 | 区分控制模块，不与品牌标题争夺层级 |
+| Section 编号 | 9 px / 700，深色小方块 | 作为辅助定位标记，不能强于标题 |
+| 卡片标题 | 10.5 px / 600，约 1.15 行高 | 供密集选项快速识别；副文案在紧凑布局中隐藏 |
+| 字段标签 | 10 px / 600，大写、约 0.06em 字距 | 作为短字段名，使用弱化色；不用于长说明文字 |
+| 滑块标签 / 数值 | 标签 10 px / 400；数值 10.5 px / 600 | 标签与读数并排，读数仅高一个轻量层级 |
+| 主要控件值 | 通常 11–11.5 px；600–700 | 输入值、尺寸或曲率值保持清晰，但不做大字号展示 |
+| 导出主标签 | 11 px / 常规偏中等字重 | 识别文件类型或动作 |
+| 辅助说明 | 8.5–9.5 px / 400 | 只承载次要、可略读的信息；不承载关键操作条件 |
+
+层级原则：品牌与工作区状态 > Section 标题 > 卡片/字段标题 > 当前数值 > 辅助说明。避免仅依靠颜色区分层级；当字号低于 10 px 时，应限制内容长度并检查实际可读性，关键说明不得降到这一档。
+
+### 34.2 组件的视觉组织
+
+| 组件 | 旧版参考处理 | 可借鉴的层级规则 |
+|---|---|---|
+| 工作区状态 | 轻边框浅底的圆角胶囊，约 11.5 px；状态组紧凑排列，尺寸靠右 | 状态是常驻元信息，应轻于画布主体；避免做成主按钮 |
+| Section | 白底、浅灰细边框、约 11 px 圆角、紧凑内边距；标题直接置于内容上方，不铺彩色标题条 | 以边界和间距分组，标题本身保持克制 |
+| Outline / Pattern 卡片 | 多列紧凑网格；白灰底与细边框，约 8 px 圆角；选中态使用强调色边框、极浅底色和细描边 | 所有同类选项共享尺寸与状态；悬停只调整边框/底色，不做位移 |
+| 表单与选择器 | 约 34 px 高，浅底细边框、约 7 px 圆角；字段标签置于上方 | 控件文字不应比 Section 标题更突出；焦点仍须清晰可见 |
+| Tabs / Mode Switch | 中性浅底分组，按钮紧凑；选中项使用白底和轻微边界/阴影 | 用状态差异表达选择，不增加强烈品牌色块 |
+| 颜色编辑器 | 轻边框容器；色彩平面作为主要操作区域，CMYK 输入按列排列 | 颜色操作集中在一个边界明确的区域，读数为辅助信息 |
+| Range Slider | 标签与读数同排，下面接细轨道；标签 10 px、读数 10.5 px | 标签和数值分工清楚，避免把两个部分都加粗 |
+| 曲率 / 方向控件 | Target 标签、单位输入和方向切换保持同一紧凑组；输出数据使用浅底分隔 | 输入参数、方向选择、计算结果应分组但不混成一个层级 |
+| Print Color Readout | 靠近画布的轻量信息层；色块与短名称对齐，次级色值更小、更淡 | 不压过打印图案；长说明应收敛或隐藏，而不是挤压主体 |
+| Export | 并列小卡片，细边框与浅底；主标签和格式说明分级 | 先识别动作/格式，辅助说明弱化；整组保持统一尺寸 |
+
+### 34.3 形状、间距与状态
+
+- 旧版沿用 4 px 间距基数；紧凑组件常见间隔为 4、6、7、8、10 px。将其作为旧版密度特征理解，不改变前文当前版本的间距 token 要求。
+- 卡片、表单和面板主要使用浅灰细边框、白色或近白底；圆角集中在约 6–11 px。通过不同容器圆角与留白区分层级，不依赖厚重阴影。
+- Hover 以边框和背景轻微变化为主，不移动组件；Selected 使用强调色边框、浅色底和轻描边；Focus 必须保留可辨识的键盘焦点。
+- 旧版紧凑排版会隐藏部分副说明，并使用 8.5–9.5 px 的微型辅助字。当前页面不得因此自动删减必要信息或照搬小字号；参考时优先借鉴“主次分级、信息收敛、同类组件一致”，再按当前页面宽度与可读性确定具体尺寸。
+
+### 34.4 参考边界
+
+本节只提炼旧版的视觉层级与组件组织方法，不把旧版中的标题、按钮文案、字段名称、模块顺序或旧业务语义带入当前页面。若本节与前文现行规范存在字号、圆角、间距或布局冲突，以前文现行规范和当前 HTML 为准；只有用户明确要求采用某项旧版视觉特征时，才针对该项更新当前规范与实现。
+
+## 35. Custom Import workflow
+
+- Selecting **Custom Import** opens the simulation workflow directly; there is no path-configuration stage and no built-in example input.
+- Before a successful upload, preserve three distinct left-side work areas: the upper 3D viewport and the lower Front and Back previews. Keep their contents blank, with dividers and Front/Back labels visible; do not merge or hide the areas or show a default example. On the right, show the complete control layout with a peer-level **00 Import** section containing the **Import SVG** button.
+- Selecting an SVG loads that exact user-provided file into the existing deformation simulation. Keep **Import SVG** visible after loading so the user can replace the input. If linked PNGs are missing, request them through the existing linked-image flow.
+- After a successful import, populate the 3D viewport and Front/Back previews from the uploaded SVG. Keep the numbered controls: **01 Fiber Direction**, **02 Material Design**, **03 Curvature adjustment**, **04 Design Space**, and **05 Export**.
+- Switching back to the Structural library restores its prior state and its existing Outline → Pattern → Fiber Direction → Material → Curvature adjustment → Design Space → Export order, numbered 01–07.
+- All labels and interaction states follow the current component hierarchy, focus treatment, and visual tokens.
