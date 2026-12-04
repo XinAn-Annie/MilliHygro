@@ -646,6 +646,7 @@
     .outline-size,.axis-hint,.note,.print-readout,.custom-import-button,.exports button{
       border-color:var(--color-border);border-radius:8px;box-shadow:none
     }
+    .fit-output{width:100%;min-width:0}
     .card{background:var(--color-control);transition:border-color .15s,background .15s,box-shadow .15s}
     .card:hover,.exports button:hover,.custom-import-button:hover{border-color:var(--color-accent-border);background:var(--color-surface);transform:none}
     .card.selected,.gradient-preset.selected{border-color:var(--color-accent);background:var(--color-selected);box-shadow:inset 0 0 0 1px var(--color-accent-border)}
@@ -771,7 +772,7 @@
           <section class="section" id="patternSection"><div class="title"><span class="section-number">03</span><div><h2>Pattern</h2></div></div><div class="pattern-list" id="patterns"></div><div class="pattern-skip" id="patternSkip" hidden><strong>None</strong></div></section>
           <div id="layers" hidden></div>
           <section class="section" id="materialSection"><div class="title"><span class="section-number">04</span><div><h2 id="materialTitle">Configure Regional Parameters</h2></div></div><div class="material-standard" id="materialStandard"><select class="select" id="region" aria-label="Color region"></select><div id="materialColorHeading"></div><div class="material-color-content" id="materialColorContent"><div class="tabs mode-tabs"><button data-mode="solid">Solid</button><button data-mode="gradient">Gradient</button><button data-mode="concentration">Density</button></div><div class="color-editor" id="colorEditor"></div><div id="gradientRange"></div></div></div></section>
-          <section class="section" id="curvatureSection"><div class="title"><span class="section-number">05</span><div><h2 class="material-subsection-label">Curvature Adjustment</h2></div></div><div class="calculated-curvature"><div><span>Maximum Curvature</span><strong id="maxCurvatureText">0.000 mm⁻¹</strong></div></div><div id="actualCurvatureControl"></div><div id="bendDirectionControl"></div><div id="fitOutput"></div></section>
+          <section class="section" id="curvatureSection"><div class="title"><span class="section-number">05</span><div><h2 class="material-subsection-label">Curvature Adjustment</h2></div></div><div class="calculated-curvature"><div><span>Maximum Curvature</span><strong id="maxCurvatureText">0.00 mm⁻¹</strong></div></div><div id="actualCurvatureControl"></div><div id="bendDirectionControl"></div><div id="fitOutput"></div></section>
           <section class="section" id="designSpaceSection"><div class="title"><span class="section-number">06</span><div><h2>Humidity Preview</h2></div></div><div id="humidityPresets"></div><div class="humidity-simulation" aria-live="off"><div class="humidity-simulation-head"><span id="humidityEnvironmentName">Fog / dew</span><strong id="humidityText">95% RH</strong></div><div class="humidity-progress" aria-hidden="true"><i id="humidityProgressBar"></i></div><small class="humidity-simulation-status" id="humiditySimulationStatus" aria-live="polite">Simulation complete</small></div></section>
           <section class="section" id="exportSection"><div class="title"><span class="section-number">07</span><div><h2>Export</h2></div></div><div class="exports"><button data-export="print"><b>↓</b><span><strong>Print</strong><small>A4 · front/back</small></span></button><button data-export="cut"><b>⌁</b><span><strong>Cut path</strong><small>DXF · mm</small></span></button></div></section>
         </div>
@@ -1757,7 +1758,7 @@
         setPickerHSVFromHex(st.colorA);
       }
       $('#gradientRange').innerHTML=st.mode==='solid'?'':`<div class="range"><label><span>Direction</span><strong id="angleText">${st.angle}°</strong></label><input id="angle" type="range" min="0" max="360" value="${st.angle}"></div>`;
-      $('#maxCurvatureText').textContent=material.maxCurvature.toFixed(3)+' mm⁻¹';
+      $('#maxCurvatureText').textContent=material.maxCurvature.toFixed(2)+' mm⁻¹';
       $('#actualCurvatureControl').innerHTML=targetCurvatureHTML(material.curvatureMagnitude,material.maxCurvature);
       $('#bendDirectionControl').innerHTML=directionHTML(st);
       $('#fitOutput').innerHTML=fitOutputHTML(st);
@@ -1771,9 +1772,9 @@
     }
     /* Reusable markup factories for unsigned and signed range controls. */
     function rangeHTML(id,label,value,max,unit,step=1){return `<div class="range"><label><span>${label}</span><strong id="${id}Text">${value}${unit}</strong></label><input id="${id}" type="range" min="0" max="${max}" step="${step}" value="${value}"></div>`}
-    function targetCurvatureHTML(value,maximum){return `<div class="range target-kappa"><div class="target-kappa-head"><span>Target Curvature</span><label class="target-kappa-value"><input id="actualCurvatureNumber" type="number" min="0" max="${maximum.toFixed(4)}" step="0.001" value="${value.toFixed(3)}" aria-label="Target curvature">mm⁻¹</label></div><input id="actualCurvature" type="range" min="0" max="${maximum.toFixed(4)}" step="0.001" value="${value.toFixed(3)}" aria-label="Target curvature"></div>`}
+    function targetCurvatureHTML(value,maximum){return `<div class="range target-kappa"><div class="target-kappa-head"><span>Target Curvature</span><label class="target-kappa-value"><input id="actualCurvatureNumber" type="number" min="0" max="${maximum.toFixed(4)}" step="0.001" value="${value.toFixed(2)}" aria-label="Target curvature">mm⁻¹</label></div><input id="actualCurvature" type="range" min="0" max="${maximum.toFixed(4)}" step="0.001" value="${value.toFixed(3)}" aria-label="Target curvature"></div>`}
     function directionHTML(st){const direction=st.bendDirection==='back'?'back':'front';return `<div class="direction-control"><span></span><div class="direction-tabs"><button type="button" data-bend-direction="front" class="${direction==='front'?'active':''}">Front</button><button type="button" data-bend-direction="back" class="${direction==='back'?'active':''}">Back</button></div></div>`}
-    function fitOutputHTML(st){const allocation=hiddenPrintState(st),fmt=value=>formatPrintChannel(value)+'%';return `<div class="fit-output"><div><small>CΣ</small><strong>${fmt(allocation.cmykConcentrationSum)}</strong></div><div><small>|ΔC|</small><strong>${fmt(allocation.cmykConcentrationDifference)}</strong></div><div><small>Front</small><strong>${fmt(allocation.frontConcentration)}</strong></div><div><small>Back</small><strong>${fmt(allocation.backConcentration)}</strong></div><div class="fit-output-note" data-status="${allocation.limited?'limited':'ok'}">${allocation.limited?'Clamped to fitted range':'Surface inverse · |κ| '+allocation.predictedCurvature.toFixed(3)+' mm⁻¹'}</div></div>`}
+    function fitOutputHTML(st){const allocation=hiddenPrintState(st),fmt=value=>formatPrintChannel(value)+'%';return `<div class="fit-output"><div><small>CΣ</small><strong>${fmt(allocation.cmykConcentrationSum)}</strong></div><div><small>|ΔC|</small><strong>${fmt(allocation.cmykConcentrationDifference)}</strong></div><div><small>Front</small><strong>${fmt(allocation.frontConcentration)}</strong></div><div><small>Back</small><strong>${fmt(allocation.backConcentration)}</strong></div><div class="fit-output-note" data-status="${allocation.limited?'limited':'ok'}">${allocation.limited?'Clamped to fitted range':'Surface inverse · |κ| '+allocation.predictedCurvature.toFixed(2)+' mm⁻¹'}</div></div>`}
     /* Lightweight refresh path used while dragging the color picker/CMYK fields:
        updates limits, readouts, 2D previews, and 3D texture without rebuilding
        the entire right-side UI. */
@@ -1782,9 +1783,9 @@
       updateCustomPickerVisuals();
       const material=materialMetrics(st);st.actualCurvature=material.curvatureMagnitude;
       deformationKey='';
-      const maxText=$('#maxCurvatureText');if(maxText)maxText.textContent=material.maxCurvature.toFixed(3)+' mm⁻¹';
+      const maxText=$('#maxCurvatureText');if(maxText)maxText.textContent=material.maxCurvature.toFixed(2)+' mm⁻¹';
       const range=$('#actualCurvature');if(range){range.min='0';range.max=material.maxCurvature.toFixed(4);range.value=material.curvatureMagnitude.toFixed(3)}
-      const number=$('#actualCurvatureNumber');if(number&&document.activeElement!==number){number.max=material.maxCurvature.toFixed(4);number.value=material.curvatureMagnitude.toFixed(3)}
+      const number=$('#actualCurvatureNumber');if(number&&document.activeElement!==number){number.max=material.maxCurvature.toFixed(4);number.value=material.curvatureMagnitude.toFixed(2)}
       const output=$('#fitOutput');if(output)output.innerHTML=fitOutputHTML(st);
       refreshTexture();
     }
@@ -1866,7 +1867,7 @@
       };
       $('#fiberDirection').oninput=e=>{state.fiberDirection=+e.target.value;deformationKey='';$('#fiberDirectionText').textContent=state.fiberDirection+'°';updateSceneMeta()};
       $$('[data-humidity-preset]').forEach(button=>button.onclick=()=>selectHumidityPreset(button.dataset.humidityPreset));
-      const setTargetCurvature=value=>{updateStyle({actualCurvature:Math.max(0,Number(value)||0)});const material=materialMetrics(activeStyle());activeStyle().actualCurvature=material.curvatureMagnitude;deformationKey='';const range=$('#actualCurvature'),number=$('#actualCurvatureNumber');if(range)range.value=material.curvatureMagnitude.toFixed(3);if(number)number.value=material.curvatureMagnitude.toFixed(3);const output=$('#fitOutput');if(output)output.innerHTML=fitOutputHTML(activeStyle());refreshTexture()};
+      const setTargetCurvature=value=>{updateStyle({actualCurvature:Math.max(0,Number(value)||0)});const material=materialMetrics(activeStyle());activeStyle().actualCurvature=material.curvatureMagnitude;deformationKey='';const range=$('#actualCurvature'),number=$('#actualCurvatureNumber');if(range)range.value=material.curvatureMagnitude.toFixed(3);if(number)number.value=material.curvatureMagnitude.toFixed(2);const output=$('#fitOutput');if(output)output.innerHTML=fitOutputHTML(activeStyle());refreshTexture()};
       $('#actualCurvature').oninput=e=>setTargetCurvature(e.target.value);
       $('#actualCurvatureNumber').onchange=e=>setTargetCurvature(e.target.value);
       $$('[data-bend-direction]').forEach(button=>button.onclick=()=>{updateStyle({bendDirection:button.dataset.bendDirection});deformationKey='';$$('[data-bend-direction]').forEach(item=>item.classList.toggle('active',item.dataset.bendDirection===button.dataset.bendDirection));const output=$('#fitOutput');if(output)output.innerHTML=fitOutputHTML(activeStyle());refreshTexture()});
